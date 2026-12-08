@@ -8,7 +8,7 @@ Print every STL in **required/** exactly **once**. This set already uses the fur
 | F1_furnished_room_tray.stl | 1 | 168.0 × 174.0 × 106.0 |
 | F2_furnished_room_tray.stl | 1 | 168.0 × 174.0 × 106.0 |
 | F3_furnished_room_tray.stl | 1 | 168.0 × 174.0 × 106.0 |
-| 05_solar_roof.stl | 1 | 168.0 × 168.0 × 6.0 |
+| 05_solar_roof.stl | 1 | 173.6 × 173.4 × 7.5 |
 | 06_elevator_tower_1.stl | 1 | 100.0 × 86.0 × 135.0 |
 | 07_elevator_tower_2.stl | 1 | 100.0 × 83.0 × 109.0 |
 | 08_elevator_tower_3.stl | 1 | 100.0 × 83.0 × 161.0 |
@@ -18,4 +18,4 @@ Print every STL in **required/** exactly **once**. This set already uses the fur
 
 The coupon in **optional/** is extra. **alternatives/plain_trays/** are one-for-one replacements if you want empty rooms with fewer tabletop supports.
 
-Every part is smaller than175mm. Overall168×244×395mm. See ASSEMBLY.md.
+Every part is smaller than 175 mm. Overall 173.6 × 246.6 × 395.0 mm. See ASSEMBLY.md.

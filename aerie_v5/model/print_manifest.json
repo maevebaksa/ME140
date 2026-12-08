@@ -2,8 +2,8 @@
   "required_printed_pieces": 11,
   "optional_coupon": 1,
   "overall_mm": [
-    168.0,
-    244.0,
+    173.55911254882812,
+    246.60401153564453,
     395.0
   ],
   "max_part_axis_mm": 174.0,
@@ -26,7 +26,7 @@
         174.0,
         106.0
       ],
-      "sha256": "0b966410fa80f57428b472968472edeb3914230a508ef5d8abe8accd04a7d442"
+      "sha256": "c671b44991900d69baa5ac49842a95de5a9c0695fb31d50b4b82068d0dd0e057"
     },
     {
       "file": "required/F2_furnished_room_tray.stl",
@@ -36,7 +36,7 @@
         174.0,
         106.0
       ],
-      "sha256": "f07c968a56cc6e1c9e73e59dfb5161f296bd2eca6caa0ffa28471f1999fb2b9d"
+      "sha256": "f442cddc681f9d01cb063a8945068b138a1bc5e012d24693ad843d4d4ef1f99c"
     },
     {
       "file": "required/F3_furnished_room_tray.stl",
@@ -46,17 +46,17 @@
         174.0,
         106.0
       ],
-      "sha256": "2e6df13d7fbb54ffb7990f303b011f251ca9a422eb9f7352cd6da5e674c475e3"
+      "sha256": "70a01a6ec3ea9e94bc155d426bb75fa9c346009139de40f670714f0ee5997c0c"
     },
     {
       "file": "required/05_solar_roof.stl",
       "copies": 1,
       "dimensions_mm": [
-        168.0,
-        168.0,
-        6.0
+        173.55911254882812,
+        173.38400268554688,
+        7.5
       ],
-      "sha256": "d7f91e628100172f78d8e43454a718604da74ff945d8c1b647f94be2557b02c9"
+      "sha256": "ab8136146fc5c580fb0fc21db4ccf58f64174ebea27f59894489bd227776cf18"
     },
     {
       "file": "required/06_elevator_tower_1.stl",

@@ -1,7 +1,7 @@
 {
   "version": "AERIE V",
   "image_count": 4,
-  "style": "Concise R-number callouts placed procedurally around actual-CAD views; no people or extra close-ups.",
+  "style": "Concise R-number callouts around CAD-referenced photorealistic cutaways; four presentation images, no extra close-ups. Finishes and small props are illustrative.",
   "floor_callouts": [
     {"floor":1,"requirements":["R01"],"item_ids":["F1-H"],"title":"R01 — Diverse STEM stories","detail":"Interactive scientist exhibit"},
     {"floor":1,"requirements":["R03","R09"],"item_ids":["F1-T"],"title":"R03 · R09 — Feedback + tutoring","detail":"Personal progress and one-to-one support"},

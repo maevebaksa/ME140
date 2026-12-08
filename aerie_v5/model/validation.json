@@ -13,8 +13,8 @@
   "physical_print_tested": false,
   "units": "mm",
   "overall_size_mm": [
-    168.0,
-    244.0,
+    173.55911254882812,
+    246.60401153564453,
     395.0
   ],
   "required_printed_pieces": 11,

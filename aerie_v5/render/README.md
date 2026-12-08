@@ -1,12 +1,14 @@
-# Native CAD presentation renders
+# Photorealistic presentation images and CAD references
 
-The four final images use the actual mesh geometry with neutral studio lighting, restrained materials and separately typeset callouts. They do not use AI image generation. The table tops, T frames, feet, walls and lift are the same shapes used to build the print files; small props and floor markings are visual-only.
+The four final PNGs in `presentation/` are ImageGen edits guided by CAD references and the canonical furniture layout. They retain the approved natural daylight, wood surfaces, restrained colors and R-number callouts. The latest edits round the room corners and show the shallow organic canopy. Prompts are recorded in `photoreal_prompts.json`.
+
+Major furniture counts, positions, supports, entrances and callout text were visually reviewed. CAD remains authoritative for exact geometry; generated presentation views are not metrology images. Fine equipment, books, plants, finishes, drawer seams, scientist portraits and route markings are illustrative and omitted from the printable meshes.
 
 The interior scenes are cutaways: north wall clipped to 75 mm, side walls to 30 mm and south wall to 5 mm above the floor. Actual printed walls remain full height. A 0.01 mm display-only material split prevents coincident surfaces between the floor and wall meshes.
 
 The exterior shows the complete assembled design. The lift's rear structural bands are outside the occupied path; the former bar crossing that path is removed. Its movable car is shown parked at floor 1.
 
-## Rebuild
+## Rebuild native geometry references
 
 Use Blender 4.5 or a compatible version. The renderer was obtained from the [official Blender release archive](https://download.blender.org/release/Blender4.5/). A portable executable is sufficient; the Blender distribution is not included in the repository.
 
@@ -20,6 +22,6 @@ blender --background --factory-startup --python aerie_v5/render/render_scene.py 
 python aerie_v5/render/add_callouts.py
 ```
 
-The scene script writes reproducible `.blend` scenes, rendered PNGs and projected label anchors under `render/raw/`. The label script produces the four final PNGs in `presentation/`. Each callout carries its own R number(s); titles identify only the floor or space. The exact text and requirement mapping are in `docs/presentation-callouts.json`.
+The scene script writes reproducible `.blend` scenes, rendered PNGs and projected label anchors under `render/raw/`. The label script produces native reference PNGs in `references/native_presentation/`, preserving the approved photorealistic presentation assets. Each callout carries its own R number(s); titles identify only the floor or space. The exact text and requirement mapping are in `docs/presentation-callouts.json`.
 
-`--preview` halves rendering resolution for inspection. Do not run the final label script against preview renders. Final output is 2400 × 1800 pixels.
+`--preview` halves native rendering resolution for inspection. Do not run the label script against preview renders. Native output is 2400 × 1800 pixels; generated presentation PNG dimensions may differ.

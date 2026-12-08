@@ -30,8 +30,17 @@ def polygon_prism(points,z,h):
     for i in range(n):
         j=(i+1)%n;f.extend([[i,j,n+j],[i,n+j,n+i]])
     m=tm.Trimesh(v,f);m.fix_normals();return m
+def rounded_outline(r,radius):
+    points=[]
+    for cx,cy,start in [(r-radius,r-radius,0),(-r+radius,r-radius,90),(-r+radius,-r+radius,180),(r-radius,-r+radius,270)]:
+        for angle in np.linspace(start,start+90,13):
+            a=math.radians(angle);points.append([cx+radius*math.cos(a),cy+radius*math.sin(a)])
+    return points
+
 def octagon(r,z,h,c=10):
-    return polygon_prism([[-r+c,-r],[r-c,-r],[r,-r+c],[r,r-c],[r-c,r],[-r+c,r],[-r,r-c],[-r,-r+c]],z,h)
+    # Retain the legacy function name so every matching ridge/groove uses the
+    # same softened profile. Corner radii are c+4 mm; straight room spans stay.
+    return polygon_prism(rounded_outline(r,c+4),z,h)
 def ring(r,ri,z,h):return D(cyl(r,h,(0,0,z+h/2)),cyl(ri,h+2,(0,0,z+h/2)))
 def wall_seating_groove():
     # Recessed receiver preserves the broad flat print-bed face. Only a 2.5 mm
@@ -118,9 +127,34 @@ for i,z in enumerate(FLOOR_TOPS):
     tray=U(floor_mesh(i==0),shell)
     put(f'{i+2:02d}_room_tray_{i+1}',tray,(0,0,z-5),'One fused floor-and-wall bento tray. Print flat underside on bed. Integral threshold; upper trays receive lower tray ridge in a shallow bottom groove. Blind sockets locate on tower-arm pegs. Lift vertically to detach. Local lintel supports may be needed; furnishings are replacement-tray geometry, not extra pieces.')
 
-roof=D(U(octagon(84,0,4),octagon(69,4,2,9)),wall_seating_groove())
-roof=D(roof,*[box([x,-59,5],[x+.7,59,7]) for x in range(-56,60,8)])
-put('05_solar_roof',roof,(0,0,387),'Separate lift-off roof. Print flat underside on bed. Shallow underside groove accepts tray ridge; no protruding bottom collar or broad supported ceiling. Thin top panel grooves are decorative.',color='#284a62')
+def organic_canopy():
+    # A softly asymmetric leaf-like canopy: flat print underside, broad rounded
+    # perimeter and shallow domed upper surface. No downward curved overhangs.
+    raw=rounded_outline(86.5,24);outline=[]
+    for i,a in enumerate(raw):
+        b=raw[(i+1)%len(raw)];steps=max(1,int(np.linalg.norm(np.array(b)-a)/6))
+        for j in range(steps):
+            x,y=np.array(a)+(np.array(b)-a)*j/steps;t=math.atan2(y,x)
+            outline.append([x+.28*math.sin(3*t+.4),y+.28*math.cos(2*t+.7)])
+    n=len(outline);verts=[[0,0,0]]+[[x,y,0] for x,y in outline];faces=[]
+    for i in range(n):faces.append([0,1+(i+1)%n,1+i])
+    rings=[]
+    for fraction in [1.,.7,.35]:
+        ring=[]
+        for x,y in outline:
+            t=math.atan2(y,x);ring.append(len(verts));verts.append([x*fraction,y*fraction,4.7+2.8*(1-fraction*fraction)+.18*math.sin(t+.5)*fraction*fraction])
+        rings.append(ring)
+    for i in range(n):
+        j=(i+1)%n;faces.extend([[1+i,1+j,rings[0][j]],[1+i,rings[0][j],rings[0][i]]])
+    for outer,inner in zip(rings,rings[1:]):
+        for i in range(n):
+            j=(i+1)%n;faces.extend([[outer[i],outer[j],inner[j]],[outer[i],inner[j],inner[i]]])
+    centre=len(verts);verts.append([0,0,7.5])
+    for i in range(n):faces.append([rings[-1][i],rings[-1][(i+1)%n],centre])
+    m=tm.Trimesh(verts,faces);m.fix_normals()
+    return D(m,wall_seating_groove(),*[box([x,-61,6.3],[x+.65,61,9]) for x in range(-56,60,8)])
+roof=organic_canopy()
+put('05_solar_roof',roof,(0,0,387),'Organic rounded canopy with a shallow asymmetrical domed top and flat underside. Print flat underside on bed. Matching recessed groove accepts rounded tray ridge. No supports below the canopy; decorative solar grooves on top.',color='#284a62')
 
 # Elevator tower: three U-shaped segments. Rails have outward stems; C-shaped
 # cab guides leave those stems unobstructed. Unlike closed guide sleeves, these
@@ -216,7 +250,7 @@ def export():
         'wall_ridge_height_mm':2,'receiving_groove_depth_mm':2.25,'receiving_groove_width_mm':2.5,
         'door':{'wall':'south','center_x':0,'width':50,'jamb_height':80,'top_height':88,'top_chamfer':8},
         'windows':{'walls':['north','east','west'],'centers':[-40,40],'width':38,'sill':27,'top':69,'top_chamfer':11},
-        'roof_top_mm':393,'tower_cap_underside_mm':390,'tower_cap_top_mm':395,
+        'roof_top_mm':394.5,'roof_style':'rounded asymmetrical shallow organic canopy, flat underside','room_corner_style':'rounded profiles with unchanged straight interior spans','tower_cap_underside_mm':390,'tower_cap_top_mm':395,
         'tower_section_pitches_mm':TOWER_HEIGHTS,'tower_seams_mm':[130,234],
         'elevator_stops_deck_bottom_mm':[0,75,179,283],
         'passenger_envelope_mm':[32,48,65],'passenger_plan_center_mm':[0,-120],

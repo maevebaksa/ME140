@@ -3,7 +3,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import json, re, argparse
 ROOT=Path(__file__).resolve().parents[1]
-RAW=ROOT/'render/raw';OUT=ROOT/'presentation'
+RAW=ROOT/'render/raw';OUT=ROOT/'references/native_presentation'
+OUT.mkdir(parents=True,exist_ok=True)
 SPEC=json.loads((ROOT/'docs/presentation-callouts.json').read_text(encoding='utf-8'))
 parser=argparse.ArgumentParser();parser.add_argument('--asset',default='all',choices=['all','floor_1','floor_2','floor_3','exterior']);args=parser.parse_args()
 FONT='C:/Windows/Fonts/segoeui.ttf';BOLD='C:/Windows/Fonts/seguisb.ttf'
@@ -61,6 +62,6 @@ if args.asset in ['all','exterior']:
     callout(d,(1930,720),['ASSEMBLY'],'Bento-style rooms','Floor and walls print together; each room lifts off',[a['tray']])
     callout(d,(75,1250),['STRUCTURE'],'Hollow stump base','Bark texture with integral locating pegs',[a['stump']])
     callout(d,(1930,300),['EXTERIOR'],'Faceted shell','Recessed panels and a removable solar-pattern roof',[a['roof']])
-    d.text((78,1738),'168 × 244 × 395 mm assembled · Largest printed part axis 174 mm · Manual elevator',font=ft(22),fill=MUTED)
+    d.text((78,1738),'173.6 × 246.6 × 395 mm assembled · Largest printed part axis 174 mm · Manual elevator',font=ft(22),fill=MUTED)
     im.save(OUT/'exterior.png')
 print('Presentation labels written:',args.asset)

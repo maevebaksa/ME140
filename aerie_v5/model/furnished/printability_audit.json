@@ -1,0 +1,368 @@
+{
+  "method": "Native furniture meshes reloaded from canonical construction; positive-volume floor-contact slabs and connected-solid checks. Section dimensions audited from explicit construction. Not a slicer simulation or physical print test.",
+  "all_checks_passed": true,
+  "furniture_count": 17,
+  "table_count": 11,
+  "min_table_section_mm": 2,
+  "max_tabletop_span_mm": 42,
+  "render_only_not_in_stls": [
+    "books",
+    "worksheets",
+    "tablets",
+    "task lamp",
+    "scientist portraits",
+    "electronics and robot",
+    "3D printer",
+    "plants and jars",
+    "cabinet handles and fine drawer seams",
+    "floor paint"
+  ],
+  "items": [
+    {
+      "id": "F1-Q",
+      "kind": "alcove",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 284.9884033203125,
+      "floor_contact_regions": 1,
+      "partition_thickness_mm": 3,
+      "support_guidance": "Vertical partition fused continuously to floor; no support needed for partition."
+    },
+    {
+      "id": "F1-QD",
+      "kind": "table",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 191.9921875,
+      "floor_contact_regions": 2,
+      "uprights_mm": [
+        4,
+        4
+      ],
+      "feet_width_mm": 4,
+      "feet_height_mm": 2.5,
+      "tabletop_mm": 3,
+      "rear_stretcher_mm": [
+        2,
+        2
+      ],
+      "clear_span_between_top_bearings_mm": 32,
+      "bearing_cantilever_each_side_of_column_mm": 10.0,
+      "support_removal_opening_mm": [
+        32,
+        28.5
+      ],
+      "support_guidance": "Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge."
+    },
+    {
+      "id": "F1-T",
+      "kind": "table",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 207.99153645833334,
+      "floor_contact_regions": 2,
+      "uprights_mm": [
+        4,
+        4
+      ],
+      "feet_width_mm": 4,
+      "feet_height_mm": 2.5,
+      "tabletop_mm": 3,
+      "rear_stretcher_mm": [
+        2,
+        2
+      ],
+      "clear_span_between_top_bearings_mm": 32,
+      "bearing_cantilever_each_side_of_column_mm": 11.0,
+      "support_removal_opening_mm": [
+        32,
+        28.5
+      ],
+      "support_guidance": "Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge."
+    },
+    {
+      "id": "F1-H",
+      "kind": "cabinet",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 223.99088541666669,
+      "floor_contact_regions": 1,
+      "minimum_plan_width_mm": 8,
+      "support_guidance": "Solid cabinet envelope on floor; slicer infill controls material use. No unsupported shelf details."
+    },
+    {
+      "id": "F1-P",
+      "kind": "table",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 207.99153645833334,
+      "floor_contact_regions": 2,
+      "uprights_mm": [
+        4,
+        4
+      ],
+      "feet_width_mm": 4,
+      "feet_height_mm": 2.5,
+      "tabletop_mm": 3,
+      "rear_stretcher_mm": [
+        2,
+        2
+      ],
+      "clear_span_between_top_bearings_mm": 32,
+      "bearing_cantilever_each_side_of_column_mm": 11.0,
+      "support_removal_opening_mm": [
+        32,
+        28.5
+      ],
+      "support_guidance": "Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge."
+    },
+    {
+      "id": "F1-W",
+      "kind": "table",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 207.99153645833334,
+      "floor_contact_regions": 2,
+      "uprights_mm": [
+        4,
+        4
+      ],
+      "feet_width_mm": 4,
+      "feet_height_mm": 2.5,
+      "tabletop_mm": 3,
+      "rear_stretcher_mm": [
+        2,
+        2
+      ],
+      "clear_span_between_top_bearings_mm": 32,
+      "bearing_cantilever_each_side_of_column_mm": 11.0,
+      "support_removal_opening_mm": [
+        32,
+        28.5
+      ],
+      "support_guidance": "Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge."
+    },
+    {
+      "id": "F2-I1",
+      "kind": "table",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 319.9869791666667,
+      "floor_contact_regions": 2,
+      "uprights_mm": [
+        4,
+        4
+      ],
+      "feet_width_mm": 4,
+      "feet_height_mm": 2.5,
+      "tabletop_mm": 3,
+      "rear_stretcher_mm": [
+        2,
+        2
+      ],
+      "clear_span_between_top_bearings_mm": 32,
+      "bearing_cantilever_each_side_of_column_mm": 18.0,
+      "support_removal_opening_mm": [
+        32,
+        28.5
+      ],
+      "support_guidance": "Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge."
+    },
+    {
+      "id": "F2-I2",
+      "kind": "table",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 319.9869791666667,
+      "floor_contact_regions": 2,
+      "uprights_mm": [
+        4,
+        4
+      ],
+      "feet_width_mm": 4,
+      "feet_height_mm": 2.5,
+      "tabletop_mm": 3,
+      "rear_stretcher_mm": [
+        2,
+        2
+      ],
+      "clear_span_between_top_bearings_mm": 32,
+      "bearing_cantilever_each_side_of_column_mm": 18.0,
+      "support_removal_opening_mm": [
+        32,
+        28.5
+      ],
+      "support_guidance": "Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge."
+    },
+    {
+      "id": "F2-C",
+      "kind": "table",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 319.9869791666667,
+      "floor_contact_regions": 2,
+      "uprights_mm": [
+        4,
+        4
+      ],
+      "feet_width_mm": 4,
+      "feet_height_mm": 2.5,
+      "tabletop_mm": 3,
+      "rear_stretcher_mm": [
+        2,
+        2
+      ],
+      "clear_span_between_top_bearings_mm": 32,
+      "bearing_cantilever_each_side_of_column_mm": 18.0,
+      "support_removal_opening_mm": [
+        32,
+        28.5
+      ],
+      "support_guidance": "Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge."
+    },
+    {
+      "id": "F2-D",
+      "kind": "table",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 207.99153645833334,
+      "floor_contact_regions": 2,
+      "uprights_mm": [
+        4,
+        4
+      ],
+      "feet_width_mm": 4,
+      "feet_height_mm": 2.5,
+      "tabletop_mm": 3,
+      "rear_stretcher_mm": [
+        2,
+        2
+      ],
+      "clear_span_between_top_bearings_mm": 42,
+      "bearing_cantilever_each_side_of_column_mm": 11.0,
+      "support_removal_opening_mm": [
+        42,
+        28.5
+      ],
+      "support_guidance": "Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge."
+    },
+    {
+      "id": "F2-E",
+      "kind": "table",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 207.99153645833334,
+      "floor_contact_regions": 2,
+      "uprights_mm": [
+        4,
+        4
+      ],
+      "feet_width_mm": 4,
+      "feet_height_mm": 2.5,
+      "tabletop_mm": 3,
+      "rear_stretcher_mm": [
+        2,
+        2
+      ],
+      "clear_span_between_top_bearings_mm": 32,
+      "bearing_cantilever_each_side_of_column_mm": 11.0,
+      "support_removal_opening_mm": [
+        32,
+        28.5
+      ],
+      "support_guidance": "Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge."
+    },
+    {
+      "id": "F2-S",
+      "kind": "cabinet",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 519.9788411458334,
+      "floor_contact_regions": 1,
+      "minimum_plan_width_mm": 20,
+      "support_guidance": "Solid cabinet envelope on floor; slicer infill controls material use. No unsupported shelf details."
+    },
+    {
+      "id": "F3-W",
+      "kind": "table",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 320.05208333333337,
+      "floor_contact_regions": 2,
+      "uprights_mm": [
+        4,
+        4
+      ],
+      "feet_width_mm": 4,
+      "feet_height_mm": 2.5,
+      "tabletop_mm": 3,
+      "rear_stretcher_mm": [
+        2,
+        2
+      ],
+      "clear_span_between_top_bearings_mm": 32,
+      "bearing_cantilever_each_side_of_column_mm": 18.0,
+      "support_removal_opening_mm": [
+        32,
+        28.5
+      ],
+      "support_guidance": "Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge."
+    },
+    {
+      "id": "F3-R",
+      "kind": "table",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 320.05208333333337,
+      "floor_contact_regions": 2,
+      "uprights_mm": [
+        4,
+        4
+      ],
+      "feet_width_mm": 4,
+      "feet_height_mm": 2.5,
+      "tabletop_mm": 3,
+      "rear_stretcher_mm": [
+        2,
+        2
+      ],
+      "clear_span_between_top_bearings_mm": 32,
+      "bearing_cantilever_each_side_of_column_mm": 18.0,
+      "support_removal_opening_mm": [
+        32,
+        28.5
+      ],
+      "support_guidance": "Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge."
+    },
+    {
+      "id": "F3-F",
+      "kind": "cabinet",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 2600.4231770833335,
+      "floor_contact_regions": 1,
+      "minimum_plan_width_mm": 20,
+      "support_guidance": "Solid cabinet envelope on floor; slicer infill controls material use. No unsupported shelf details."
+    },
+    {
+      "id": "F3-S1",
+      "kind": "cabinet",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 720.1171875,
+      "floor_contact_regions": 1,
+      "minimum_plan_width_mm": 24,
+      "support_guidance": "Solid cabinet envelope on floor; slicer infill controls material use. No unsupported shelf details."
+    },
+    {
+      "id": "F3-S2",
+      "kind": "cabinet",
+      "single_watertight_solid": true,
+      "floor_embed_mm": 0.25,
+      "floor_contact_area_mm2": 720.1171875,
+      "floor_contact_regions": 1,
+      "minimum_plan_width_mm": 24,
+      "support_guidance": "Solid cabinet envelope on floor; slicer infill controls material use. No unsupported shelf details."
+    }
+  ]
+}

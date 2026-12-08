@@ -1,6 +1,6 @@
 # AERIE V — print and assemble
 
-The required set contains **11 pieces**, all printed once. The three room trays include their floors, walls and furniture. The overall assembly is **168 × 244 × 395 mm**; no STL axis exceeds **174 mm**. Import at 100% scale in millimetres.
+The required set contains **11 pieces**, all printed once. The three room trays include their floors, walls and furniture. The overall assembly is **173.6 × 246.6 × 395 mm**; no STL axis exceeds **174 mm**. Import at 100% scale in millimetres.
 
 ## Print list
 

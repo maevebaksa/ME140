@@ -25,7 +25,7 @@ The [model validation output](../model/validation.json) records no failures in t
 
 Doorway headroom probes admitted **22.75 mm additional height above the 65 mm gauge** on all three stories; the first collision occurred at an additional 23 mm, using 0.25 mm probe increments. This applies to the tested route and gauge, not every possible occupant or entry trajectory.
 
-The manifest measures **168 × 244 × 395 mm overall**, with **174 mm** as the largest individual part axis. Required assembly count is **11**, excluding the optional coupon. Nominal rail running clearance is 0.5 mm per side, peg clearance is 0.5 mm diametrally, and tray registration clearance is 0.35 mm per side.
+The manifest measures **173.6 × 246.6 × 395 mm overall**, with **174 mm** as the largest individual part axis. Required assembly count is **11**, excluding the optional coupon. Nominal rail running clearance is 0.5 mm per side, peg clearance is 0.5 mm diametrally, and tray registration clearance is 0.35 mm per side.
 
 ## Furnishing checks
 
@@ -36,3 +36,9 @@ The final architecture validation was rerun after the furnished assembly existed
 ## Limits
 
 No physical print, load test, repeated-assembly test or real-building accessibility certification is claimed. Mesh and sampled motion tests do not prove slicer performance, strength, fit on every printer, universal wheelchair access or operation at building scale. The stated occupied-volume gauge is the model's hypothetical test case.
+
+## Rounded-shell revision and furniture audit
+
+The room perimeter and matching stacking registration now use rounded corners. The roof has a broadly rounded, slightly asymmetric outline and shallow curved top, with a flat printable underside. All architecture and furnished-entry checks were rerun after rebuilding these meshes and passed. Part count remains eleven.
+
+The separate [furniture audit](furniture-printability.md) passes for all 17 modeled items, including eleven connected T-frame tables. Uprights are 4 mm, tops 3 mm, and the smallest stretcher section is 2 mm. Table spans of 32–42 mm require localized support; front access for removal was checked. This is a geometry audit, not a physical print or slicer test.

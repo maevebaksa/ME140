@@ -2,19 +2,19 @@
   "units": "mm",
   "assembly_bounds_mm": [
     [
-      -84.0,
+      -86.77955627441406,
       -160.0,
       0.0
     ],
     [
-      84.0,
-      84.0,
+      86.77955627441406,
+      86.60401153564453,
       395.0
     ]
   ],
   "assembly_size_mm": [
-    168.0,
-    244.0,
+    173.55911254882812,
+    246.60401153564453,
     395.0
   ],
   "floor_tops_mm": [
@@ -65,7 +65,9 @@
     "top": 69,
     "top_chamfer": 11
   },
-  "roof_top_mm": 393,
+  "roof_top_mm": 394.5,
+  "roof_style": "rounded asymmetrical shallow organic canopy, flat underside",
+  "room_corner_style": "rounded profiles with unchanged straight interior spans",
   "tower_cap_underside_mm": 390,
   "tower_cap_top_mm": 395,
   "tower_section_pitches_mm": [
@@ -185,13 +187,13 @@
     {
       "part": "05_solar_roof",
       "dimensions_mm": [
-        168.0,
-        168.0,
-        6.0
+        173.55911254882812,
+        173.38400268554688,
+        7.5
       ],
       "stl_origin_in_design": [
-        -84.0,
-        -84.0,
+        -86.77955627441406,
+        -86.77999114990234,
         0.0
       ],
       "assembly_translation": [
@@ -202,7 +204,7 @@
       "quantity": 1,
       "watertight": true,
       "connected_components": 1,
-      "notes": "Separate lift-off roof. Print flat underside on bed. Shallow underside groove accepts tray ridge; no protruding bottom collar or broad supported ceiling. Thin top panel grooves are decorative."
+      "notes": "Organic rounded canopy with a shallow asymmetrical domed top and flat underside. Print flat underside on bed. Matching recessed groove accepts rounded tray ridge. No supports below the canopy; decorative solar grooves on top."
     },
     {
       "part": "06_elevator_tower_1",

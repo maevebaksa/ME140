@@ -8,7 +8,7 @@ The desk construction uses two floor-supported T-frames, 4 mm square uprights, 4
 
 The exterior should read as one futuristic treehouse: repeat the same chamfered frame details, ribs, restrained roof treatment and elevator vocabulary on all stories, with the textured stump providing a natural foundation. Images must use the final CAD geometry and not invent extra doors, windows, partitions, furniture or support pieces.
 
-The frozen design envelope is **168 × 244 × 395 mm**, with walking surfaces at z=80, 184 and 288 mm. Room interiors remain x/y=±79 mm. Each fused room tray is **168 × 174 × 106 mm**, including its floor, walls and locating ridge. The sectional elevator tower uses flat bed-facing bases and integral pegs; actual section bounds and seams are listed in the model manifest. Its rear/side-only cap occupies z=390–395 without a front transverse crossbar. These are design dimensions; validation outcomes are recorded separately.
+The frozen design envelope is **173.6 × 246.6 × 395 mm**, with walking surfaces at z=80, 184 and 288 mm. Room interiors remain x/y=±79 mm. Each fused room tray is **168 × 174 × 106 mm**, including its floor, walls and locating ridge. The sectional elevator tower uses flat bed-facing bases and integral pegs; actual section bounds and seams are listed in the model manifest. Its rear/side-only cap occupies z=390–395 without a front transverse crossbar. These are design dimensions; validation outcomes are recorded separately.
 
 ## Four presentation assets
 

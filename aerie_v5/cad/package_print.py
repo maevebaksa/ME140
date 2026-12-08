@@ -31,11 +31,13 @@ report={'required_printed_pieces':11,'optional_coupon':1,'overall_mm':data['asse
 (MODEL/'print_manifest.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 lines=['# Print eleven pieces','', 'Print every STL in **required/** exactly **once**. This set already uses the furnished rooms. Do not also print the plain alternatives.','', '| File | Copies | Size (mm) |','|---|---:|---|']
 for r in required:lines.append('| '+Path(r['file']).name+' | 1 | '+' × '.join(f'{x:.1f}' for x in r['dimensions_mm'])+' |')
-lines+=['','The coupon in **optional/** is extra. **alternatives/plain_trays/** are one-for-one replacements if you want empty rooms with fewer tabletop supports.','', 'Every part is smaller than175mm. Overall168×244×395mm. See ASSEMBLY.md.']
+lines+=['','The coupon in **optional/** is extra. **alternatives/plain_trays/** are one-for-one replacements if you want empty rooms with fewer tabletop supports.','', 'Every part is smaller than 175 mm. Overall '+ ' × '.join(f'{d:.1f}' for d in data['assembly_size_mm'])+' mm. See ASSEMBLY.md.']
 text='\n'.join(lines)+'\n';(MODEL/'PRINT_LIST.md').write_text(text,encoding='utf-8')
 files['PRINT_LIST.md']=text.encode('utf-8')
 for name in ['ASSEMBLY.md','print_manifest.json','validation.json']:files[name]=(MODEL/name).read_bytes()
 files['reference/furnished_validation.json']=(MODEL/'furnished/validation.json').read_bytes()
+files['FURNITURE_PRINTABILITY.md']=(ROOT/'docs/furniture-printability.md').read_bytes()
+files['reference/furniture_printability_audit.json']=(MODEL/'furnished/printability_audit.json').read_bytes()
 files['reference/AERIE_V_furnished.glb']=(MODEL/'furnished/AERIE_V_furnished.glb').read_bytes()
 target=ROOT/'AERIE_V_print_pack.zip'
 with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
