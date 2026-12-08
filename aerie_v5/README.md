@@ -6,6 +6,8 @@ The assembly is **173 × 246.5 × 405.3 mm**, within the 406.4 mm (16-inch) cube
 
 ## Four presentation views
 
+**Dimensioned design sheet:** [PNG for slides](presentation/dimensioned_design.png) · [scalable SVG](presentation/dimensioned_design.svg). This single supplemental sheet shows the proposed full-size building, all three floor plans, and proposed materials. Its dimensions use whole feet and inches, converted at the established 1:24 model scale. The overall concept is **13 ft 7 in wide × 19 ft 5 in deep × 31 ft 11 in high**, rounded to the nearest inch. See [scale and material notes](docs/full-size-design.md). The four photoreal views and their R-number callouts are retained.
+
 - [Exterior](presentation/exterior.png): the futuristic three-story structure and elevator.
 - [Floor 1](presentation/floor_1.png): welcome, independent study, feedback and quiet space.
 - [Floor 2](presentation/floor_2.png): individual and collaborative learning, science and demonstrations.
@@ -35,7 +37,7 @@ The [change and validation report](docs/validation-report.md) records the comple
 
 The editable source generates mesh CAD. Individual STLs are for printing; assembly GLBs are viewing references.
 
-Download the [11-piece print pack](AERIE_V_print_pack.zip) and [four presentation images](AERIE_V_presentation_images.zip).
+Download the [11-piece print pack](AERIE_V_print_pack.zip) and [presentation images plus dimensioned sheet](AERIE_V_presentation_images.zip).
 
 To rebuild: install `requirements.txt`, run `cad/build_model.py`, then `interiors/build_interiors.py`, then `cad/validate_model.py`, `cad/audit_furniture_printability.py` and `cad/package_print.py`. Render with Blender 4.5 using `render/render_scene.py` once per asset (`floor_1`, `floor_2`, `floor_3`, `exterior`), then run `render/add_callouts.py`. The label script uses Windows Segoe UI; adjust its font paths on other systems. See [rendering notes](render/README.md).
 

@@ -1,0 +1,108 @@
+{
+  "scale_factor": 24,
+  "drawing_scale_at_native_size": "1:48",
+  "rounding": "nearest whole inch; exact source geometry retained",
+  "max_rounding_error_inches": 0.4645669291338663,
+  "source_manifest_sha256": "f7027e8ddfbf79f30fc84242d8ca042b62224815bf98ed73880c84fe538d0589",
+  "print_package_sha256": "f5380973a340203b9ece792452855452132d9d5e1da5aa7e461741740da91b98",
+  "dimensions": [
+    {
+      "feature": "Overall width",
+      "source_model_mm": 173.0,
+      "full_size_inches_exact": 163.46456692913387,
+      "rounded_full_size_inches": 163,
+      "label": "13 ft 7 in"
+    },
+    {
+      "feature": "Overall depth",
+      "source_model_mm": 246.5,
+      "full_size_inches_exact": 232.91338582677167,
+      "rounded_full_size_inches": 233,
+      "label": "19 ft 5 in"
+    },
+    {
+      "feature": "Overall height",
+      "source_model_mm": 405.3462829589844,
+      "full_size_inches_exact": 383.00436185100887,
+      "rounded_full_size_inches": 383,
+      "label": "31 ft 11 in"
+    },
+    {
+      "feature": "Floor 1 elevation",
+      "source_model_mm": 65.0,
+      "full_size_inches_exact": 61.417322834645674,
+      "rounded_full_size_inches": 61,
+      "label": "5 ft 1 in"
+    },
+    {
+      "feature": "Floor 2 elevation",
+      "source_model_mm": 169.0,
+      "full_size_inches_exact": 159.68503937007875,
+      "rounded_full_size_inches": 160,
+      "label": "13 ft 4 in"
+    },
+    {
+      "feature": "Floor 3 elevation",
+      "source_model_mm": 273.0,
+      "full_size_inches_exact": 257.9527559055118,
+      "rounded_full_size_inches": 258,
+      "label": "21 ft 6 in"
+    },
+    {
+      "feature": "Floor-to-floor height",
+      "source_model_mm": 104,
+      "full_size_inches_exact": 98.26771653543308,
+      "rounded_full_size_inches": 98,
+      "label": "8 ft 2 in"
+    },
+    {
+      "feature": "Room floor width",
+      "source_model_mm": 168,
+      "full_size_inches_exact": 158.74015748031496,
+      "rounded_full_size_inches": 159,
+      "label": "13 ft 3 in"
+    },
+    {
+      "feature": "Interior maximum width",
+      "source_model_mm": 158,
+      "full_size_inches_exact": 149.29133858267718,
+      "rounded_full_size_inches": 149,
+      "label": "12 ft 5 in"
+    },
+    {
+      "feature": "Entry opening width",
+      "source_model_mm": 50,
+      "full_size_inches_exact": 47.24409448818898,
+      "rounded_full_size_inches": 47,
+      "label": "3 ft 11 in"
+    },
+    {
+      "feature": "Central route width",
+      "source_model_mm": 44,
+      "full_size_inches_exact": 41.5748031496063,
+      "rounded_full_size_inches": 42,
+      "label": "3 ft 6 in"
+    },
+    {
+      "feature": "Worktop normal depth",
+      "source_model_mm": 24,
+      "full_size_inches_exact": 22.67716535433071,
+      "rounded_full_size_inches": 23,
+      "label": "1 ft 11 in"
+    },
+    {
+      "feature": "Study worktop height",
+      "source_model_mm": 32,
+      "full_size_inches_exact": 30.236220472440948,
+      "rounded_full_size_inches": 30,
+      "label": "2 ft 6 in"
+    },
+    {
+      "feature": "Maker worktop height",
+      "source_model_mm": 34,
+      "full_size_inches_exact": 32.125984251968504,
+      "rounded_full_size_inches": 32,
+      "label": "2 ft 8 in"
+    }
+  ]
+}
