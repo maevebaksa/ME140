@@ -1,0 +1,355 @@
+{
+  "furnished_trays_replace_blank_trays": true,
+  "additional_assembly_pieces": 0,
+  "floor_records": [
+    {
+      "floor": 1,
+      "stl": "F1_furnished_room_tray.stl",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        106.0
+      ],
+      "stl_origin_world_mm": [
+        -84.0,
+        -90.0,
+        75.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "structural_intersections": [],
+      "central_route_gauge": "32x48x28.4mm clear, sampled every2mm",
+      "tables": [
+        {
+          "id": "F1-QD",
+          "construction": "two floor-supported T-frames with rear stretcher",
+          "front": "S",
+          "front_width_mm": 44,
+          "depth_mm": 28,
+          "clear_knee_mm": [
+            32,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              -69.0,
+              57.0,
+              79.9
+            ],
+            [
+              -33.0,
+              57.0,
+              79.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0.0
+        },
+        {
+          "id": "F1-T",
+          "construction": "two floor-supported T-frames with rear stretcher",
+          "front": "S",
+          "front_width_mm": 44,
+          "depth_mm": 30,
+          "clear_knee_mm": [
+            32,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              33.0,
+              50.0,
+              79.9
+            ],
+            [
+              69.0,
+              50.0,
+              79.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0.0
+        },
+        {
+          "id": "F1-P",
+          "construction": "two floor-supported T-frames with rear stretcher",
+          "front": "N",
+          "front_width_mm": 44,
+          "depth_mm": 30,
+          "clear_knee_mm": [
+            32,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              -33.0,
+              -51.0,
+              79.9
+            ],
+            [
+              -69.0,
+              -51.0,
+              79.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0.0
+        },
+        {
+          "id": "F1-W",
+          "construction": "two floor-supported T-frames with rear stretcher",
+          "front": "N",
+          "front_width_mm": 44,
+          "depth_mm": 30,
+          "clear_knee_mm": [
+            32,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              69.0,
+              -51.0,
+              79.9
+            ],
+            [
+              33.0,
+              -51.0,
+              79.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0.0
+        }
+      ]
+    },
+    {
+      "floor": 2,
+      "stl": "F2_furnished_room_tray.stl",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        106.0
+      ],
+      "stl_origin_world_mm": [
+        -84.0,
+        -90.0,
+        179.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "structural_intersections": [],
+      "central_route_gauge": "32x48x28.4mm clear, sampled every2mm",
+      "tables": [
+        {
+          "id": "F2-I1",
+          "construction": "two floor-supported T-frames with rear stretcher",
+          "front": "E",
+          "front_width_mm": 44,
+          "depth_mm": 44,
+          "clear_knee_mm": [
+            32,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              -51.0,
+              -45.0,
+              183.9
+            ],
+            [
+              -51.0,
+              -9.0,
+              183.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0.0
+        },
+        {
+          "id": "F2-I2",
+          "construction": "two floor-supported T-frames with rear stretcher",
+          "front": "E",
+          "front_width_mm": 44,
+          "depth_mm": 44,
+          "clear_knee_mm": [
+            32,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              -51.0,
+              15.0,
+              183.9
+            ],
+            [
+              -51.0,
+              51.0,
+              183.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0.0
+        },
+        {
+          "id": "F2-C",
+          "construction": "two floor-supported T-frames with rear stretcher",
+          "front": "W",
+          "front_width_mm": 44,
+          "depth_mm": 44,
+          "clear_knee_mm": [
+            32,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              51.0,
+              8.0,
+              183.9
+            ],
+            [
+              51.0,
+              -28.0,
+              183.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0.0
+        },
+        {
+          "id": "F2-D",
+          "construction": "two floor-supported T-frames with rear stretcher",
+          "front": "S",
+          "front_width_mm": 54,
+          "depth_mm": 30,
+          "clear_knee_mm": [
+            42,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              -23.0,
+              59.0,
+              183.9
+            ],
+            [
+              23.0,
+              59.0,
+              183.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0
+        },
+        {
+          "id": "F2-E",
+          "construction": "two floor-supported T-frames with rear stretcher",
+          "front": "S",
+          "front_width_mm": 44,
+          "depth_mm": 30,
+          "clear_knee_mm": [
+            32,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              33.0,
+              57.0,
+              183.9
+            ],
+            [
+              69.0,
+              57.0,
+              183.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0.0
+        }
+      ]
+    },
+    {
+      "floor": 3,
+      "stl": "F3_furnished_room_tray.stl",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        106.0
+      ],
+      "stl_origin_world_mm": [
+        -84.0,
+        -90.0,
+        283.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "structural_intersections": [],
+      "central_route_gauge": "32x48x28.4mm clear, sampled every2mm",
+      "tables": [
+        {
+          "id": "F3-W",
+          "construction": "two floor-supported T-frames with rear stretcher",
+          "front": "E",
+          "front_width_mm": 44,
+          "depth_mm": 44,
+          "clear_knee_mm": [
+            32,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              -51.0,
+              -18.0,
+              287.9
+            ],
+            [
+              -51.0,
+              18.0,
+              287.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0.0
+        },
+        {
+          "id": "F3-R",
+          "construction": "two floor-supported T-frames with rear stretcher",
+          "front": "W",
+          "front_width_mm": 44,
+          "depth_mm": 44,
+          "clear_knee_mm": [
+            32,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              51.0,
+              18.0,
+              287.9
+            ],
+            [
+              51.0,
+              -18.0,
+              287.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0.0
+        }
+      ]
+    }
+  ],
+  "table_count": 11,
+  "all_tables_physically_floor_supported": true,
+  "printing": "Fused floors+walls+T-leg furniture. Localized supports beneath table tops/bearing beams may be required. No extra printed furniture pieces."
+}

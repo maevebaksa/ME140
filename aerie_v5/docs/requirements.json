@@ -1,0 +1,677 @@
+{
+  "source": "User-supplied design-goals table, column F (Design Solution)",
+  "orientation": "North up; south-centered elevator at bottom of each plan",
+  "no_people": true,
+  "deliverable_image_plan": {
+    "image_count": 4,
+    "exterior": "presentation/exterior.png",
+    "floor_overviews": [
+      "presentation/floor_1.png",
+      "presentation/floor_2.png",
+      "presentation/floor_3.png"
+    ],
+    "selected_detail_views": 0,
+    "note": "Minimal four-image presentation set. Every requirement maps to its primary floor overview and the requirement matrix; operational services remain proposed program features. No separate close-ups or slide deck are included."
+  },
+  "requirements": [
+    {
+      "id": "R01",
+      "floor": 1,
+      "title": "Diverse scientist exhibit",
+      "source_requirement": "R01: Learning envierments should include STEM material or personals with different races, cultures, and genders.",
+      "source_solution_column_f": "Interactive STEM exhibit showcase the history of diverse set of scientist",
+      "solution_normalized": "Interactive STEM exhibit showcasing the history of a diverse set of scientists",
+      "image_filename": "floor_1.png",
+      "coverage_type": "spatial + image detail",
+      "canonical_item_ids": [
+        "F1-H"
+      ],
+      "canonical_items": [
+        {
+          "id": "F1-H",
+          "name": "STEM history exhibit",
+          "bounds": [
+            -77,
+            -10,
+            -69,
+            18
+          ],
+          "height": 42
+        }
+      ],
+      "program_or_validation_note": "Exhibit content must be curated and maintained; a blank printed backing does not deliver representation.",
+      "primary_image": "presentation/floor_1.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the fixed interactive STEM exhibit: varied scientist histories, illustrated discoveries and an approachable interaction surface. Show inclusive representation through exhibit content, with no people present in the room."
+    },
+    {
+      "id": "R02",
+      "floor": 2,
+      "title": "Inclusive activity instructions",
+      "source_requirement": "R02: STEM activities should be enclusive to all students with out gender based assignments or exclustion",
+      "source_solution_column_f": "Gender neutral activities description/ imagery",
+      "solution_normalized": "Gender-neutral activity descriptions / imagery",
+      "image_filename": "floor_2.png",
+      "coverage_type": "image detail + program",
+      "canonical_item_ids": [
+        "F2-C"
+      ],
+      "canonical_items": [
+        {
+          "id": "F2-C",
+          "name": "Collaborative adjustable table",
+          "bounds": [
+            29,
+            -32,
+            73,
+            12
+          ],
+          "height": 32,
+          "front": "W"
+        }
+      ],
+      "program_or_validation_note": "Inclusive language and participation policies must be implemented in actual activities.",
+      "primary_image": "presentation/floor_2.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the canonical learning bench with gender-neutral activity instructions and neutral task illustrations. No gender-assigned roles, pink/blue sorting or exclusionary labels."
+    },
+    {
+      "id": "R03",
+      "floor": 1,
+      "title": "Constructive feedback",
+      "source_requirement": "R03: Students will recieve feedback on there STEM experence and what skills they have/are devoping",
+      "source_solution_column_f": "Personalized constructive educator feedback",
+      "solution_normalized": "Personalized constructive educator feedback",
+      "image_filename": "floor_1.png",
+      "coverage_type": "spatial + program",
+      "canonical_item_ids": [
+        "F1-T"
+      ],
+      "canonical_items": [
+        {
+          "id": "F1-T",
+          "name": "Tutor and feedback table",
+          "bounds": [
+            29,
+            35,
+            73,
+            65
+          ],
+          "height": 32,
+          "front": "S"
+        }
+      ],
+      "program_or_validation_note": "The room provides a setting; constructive educator feedback requires real program delivery.",
+      "primary_image": "presentation/floor_1.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the fixed tutor/support table with a personalized strengths-and-next-steps feedback sheet and private progress review materials. Keep the setting unoccupied."
+    },
+    {
+      "id": "R04",
+      "floor": 3,
+      "title": "Adjustable accessible workstation",
+      "source_requirement": "R04: All work stations & pathways should be wheel chair accessable and supports sitting & standing work",
+      "source_solution_column_f": "height adjustable work benches with clearly labed path ways with yellow lines that shouln't be abstructed",
+      "solution_normalized": "Height-adjustable workbenches with clearly labeled yellow pathways that should not be obstructed",
+      "image_filename": "floor_3.png",
+      "coverage_type": "spatial + image detail",
+      "canonical_item_ids": [
+        "F3-W"
+      ],
+      "canonical_items": [
+        {
+          "id": "F3-W",
+          "name": "Adjustable maker workbench",
+          "bounds": [
+            -73,
+            -22,
+            -29,
+            22
+          ],
+          "height": 34,
+          "front": "E"
+        }
+      ],
+      "program_or_validation_note": "Adjustability and accessible clearance are represented; small printed furniture need not mechanically adjust.",
+      "primary_image": "presentation/floor_3.png",
+      "supporting_image": "presentation/exterior.png",
+      "rendering_motif": "Show the canonical height-adjustable workbench showing open knee space, a height control and clear seated/standing settings. Include the adjacent unobstructed yellow-marked route."
+    },
+    {
+      "id": "R05",
+      "floor": 1,
+      "title": "Calm learning zone",
+      "source_requirement": "R05: Student should have a quit & calm space accessable by all stuent any time during the leanring sesions",
+      "source_solution_column_f": "Quite leaning zones with adjusable lighting and sound daping foam walls.",
+      "solution_normalized": "Quiet learning zones with adjustable lighting and sound-damping foam walls",
+      "image_filename": "floor_1.png",
+      "coverage_type": "spatial + image detail",
+      "canonical_item_ids": [
+        "F1-Q",
+        "F1-QD"
+      ],
+      "canonical_items": [
+        {
+          "id": "F1-Q",
+          "name": "Quiet study alcove",
+          "bounds": [
+            -76,
+            28,
+            -25,
+            75
+          ],
+          "height": 40
+        },
+        {
+          "id": "F1-QD",
+          "name": "Quiet alcove desk",
+          "bounds": [
+            -73,
+            43,
+            -29,
+            71
+          ],
+          "height": 32,
+          "front": "S"
+        }
+      ],
+      "program_or_validation_note": "Acoustic performance and lighting control operation need real-system verification.",
+      "primary_image": "presentation/floor_1.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the canonical quiet study alcove: muted teal acoustic panels, warm adjustable task lighting and an accessible lighting control. Preserve the alcove position and open approach."
+    },
+    {
+      "id": "R06",
+      "floor": 1,
+      "title": "Transportation assistance",
+      "source_requirement": "R06: Transportation assistance for all student who don't have another way to get to the tree house",
+      "source_solution_column_f": "Community shuddles with school transpration options",
+      "solution_normalized": "Community shuttles with school transportation options",
+      "image_filename": "floor_1.png",
+      "coverage_type": "program; image-only information",
+      "canonical_item_ids": [
+        "F1-W"
+      ],
+      "canonical_items": [
+        {
+          "id": "F1-W",
+          "name": "Welcome and community counter",
+          "bounds": [
+            29,
+            -66,
+            73,
+            -36
+          ],
+          "height": 32,
+          "front": "N"
+        }
+      ],
+      "program_or_validation_note": "Transportation is a proposed service, not a feature supplied by model geometry.",
+      "primary_image": "presentation/floor_1.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the entry welcome information point showing community shuttle and school-transport options, pickup planning and an accessible information interface. Do not add a vehicle, external roadway or new room."
+    },
+    {
+      "id": "R07",
+      "floor": 2,
+      "title": "Variable challenge levels",
+      "source_requirement": "R07: Each STEM activity shall offer adjustable difficulity levels while teaching the same core concpets.",
+      "source_solution_column_f": "Muti level difficulty activlities",
+      "solution_normalized": "Multi-level difficulty activities",
+      "image_filename": "floor_2.png",
+      "coverage_type": "program + image detail",
+      "canonical_item_ids": [
+        "F2-I1",
+        "F2-S"
+      ],
+      "canonical_items": [
+        {
+          "id": "F2-I1",
+          "name": "Independent learning pod A",
+          "bounds": [
+            -73,
+            -49,
+            -29,
+            -5
+          ],
+          "height": 32,
+          "front": "E"
+        },
+        {
+          "id": "F2-S",
+          "name": "Activity kit storage",
+          "bounds": [
+            -75,
+            -75,
+            -49,
+            -55
+          ],
+          "height": 26
+        }
+      ],
+      "program_or_validation_note": "Curriculum must actually support adjustable difficulty without excluding learners.",
+      "primary_image": "presentation/floor_2.png",
+      "supporting_image": null,
+      "rendering_motif": "Show one canonical learning station with three versions of the same STEM task: foundation, extend and explore. Keep one shared concept and equal-status presentation."
+    },
+    {
+      "id": "R08",
+      "floor": 1,
+      "title": "Self-paced continuation",
+      "source_requirement": "R08: Independent learning activities should allow students to pause, repeat steps, and cantuinue learrnig at home at their own pace",
+      "source_solution_column_f": "flexiable activity durations",
+      "solution_normalized": "Flexible activity durations",
+      "image_filename": "floor_1.png",
+      "coverage_type": "spatial + program",
+      "canonical_item_ids": [
+        "F1-P"
+      ],
+      "canonical_items": [
+        {
+          "id": "F1-P",
+          "name": "Self-paced learning station",
+          "bounds": [
+            -73,
+            -66,
+            -29,
+            -36
+          ],
+          "height": 32,
+          "front": "N"
+        }
+      ],
+      "program_or_validation_note": "Flexible timing, saved progress and at-home continuation require program provision.",
+      "primary_image": "presentation/floor_1.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the canonical independent learning station with pause, repeat and resume controls, saved-progress cues and a compact take-home continuation kit."
+    },
+    {
+      "id": "R09",
+      "floor": 1,
+      "title": "Available tutoring",
+      "source_requirement": "R09: Each learning session should provide the opertinty of 1 on 1 or small group support.",
+      "source_solution_column_f": "Avalable tutor",
+      "solution_normalized": "Available tutor",
+      "image_filename": "floor_1.png",
+      "coverage_type": "spatial + program",
+      "canonical_item_ids": [
+        "F1-T"
+      ],
+      "canonical_items": [
+        {
+          "id": "F1-T",
+          "name": "Tutor and feedback table",
+          "bounds": [
+            29,
+            35,
+            73,
+            65
+          ],
+          "height": 32,
+          "front": "S"
+        }
+      ],
+      "program_or_validation_note": "A schedule illustrates planned availability; actual tutor staffing must be arranged.",
+      "primary_image": "presentation/floor_1.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the fixed support table with tutoring availability/booking information and prepared one-to-one learning materials. No tutor or student is depicted."
+    },
+    {
+      "id": "R10",
+      "floor": 3,
+      "title": "Daily hands-on work",
+      "source_requirement": "R10: Core STEM activities shall inclued hands-on tacks allowing students to apply newly gained knowlage",
+      "source_solution_column_f": "daily hands on activlity scdual for: experment, maker activlity, or robotics building/testing",
+      "solution_normalized": "Daily hands-on activity schedule for experiments, maker activities or robotics building/testing",
+      "image_filename": "floor_3.png",
+      "coverage_type": "spatial + program",
+      "canonical_item_ids": [
+        "F3-R"
+      ],
+      "canonical_items": [
+        {
+          "id": "F3-R",
+          "name": "Robotics build and test bench",
+          "bounds": [
+            29,
+            -22,
+            73,
+            22
+          ],
+          "height": 34,
+          "front": "W"
+        }
+      ],
+      "program_or_validation_note": "Daily sessions and materials must be delivered by the program.",
+      "primary_image": "presentation/floor_3.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the maker work area with a daily hands-on experiment/maker/robotics schedule and a prepared build-and-test kit on the existing surface."
+    },
+    {
+      "id": "R11",
+      "floor": 2,
+      "title": "Everyday-life science",
+      "source_requirement": "R11: Core STEM activities shall inclued at least one example how students can apply their new kowledge to everyday life",
+      "source_solution_column_f": "food chemistry, gardening and other house hold relatable experments",
+      "solution_normalized": "Food chemistry, gardening and other household-related experiments",
+      "image_filename": "floor_2.png",
+      "coverage_type": "spatial + image detail + program",
+      "canonical_item_ids": [
+        "F2-E"
+      ],
+      "canonical_items": [
+        {
+          "id": "F2-E",
+          "name": "Everyday science bench",
+          "bounds": [
+            29,
+            42,
+            73,
+            72
+          ],
+          "height": 32,
+          "front": "S"
+        }
+      ],
+      "program_or_validation_note": "Experiment content connects learning to daily life; props alone do not establish learning outcomes.",
+      "primary_image": "presentation/floor_2.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the canonical everyday-science bench with small food-chemistry materials, a planting tray and a household-scale experiment. No new sink, kitchen island or major appliance."
+    },
+    {
+      "id": "R12",
+      "floor": 3,
+      "title": "Open-ended makerspace",
+      "source_requirement": "R12: Core STEM activies shall provided open end design activies forcing studnet to develop and test their own ideas",
+      "source_solution_column_f": "makerspace",
+      "solution_normalized": "Makerspace",
+      "image_filename": "floor_3.png",
+      "coverage_type": "spatial + program",
+      "canonical_item_ids": [
+        "F3-W",
+        "F3-F"
+      ],
+      "canonical_items": [
+        {
+          "id": "F3-W",
+          "name": "Adjustable maker workbench",
+          "bounds": [
+            -73,
+            -22,
+            -29,
+            22
+          ],
+          "height": 34,
+          "front": "E"
+        },
+        {
+          "id": "F3-F",
+          "name": "Fabrication equipment counter",
+          "bounds": [
+            -65,
+            53,
+            65,
+            73
+          ],
+          "height": 30
+        }
+      ],
+      "program_or_validation_note": "Open-ended design requires real opportunities to propose, test and revise ideas.",
+      "primary_image": "presentation/floor_3.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the existing makerspace bench with several stages of a small prototype and test/refine materials. Preserve all bench and storage positions and keep the route clear."
+    },
+    {
+      "id": "R13",
+      "floor": 3,
+      "title": "Accessible collaboration and roles",
+      "source_requirement": "R13: Group based activities shall provide meaningul roles for all while accommodtating different physical abbilities.",
+      "source_solution_column_f": "accessible group work stations with adaptable team roles to try out",
+      "solution_normalized": "Accessible group workstations with adaptable team roles to try out",
+      "image_filename": "floor_3.png",
+      "coverage_type": "spatial + program",
+      "canonical_item_ids": [
+        "F3-R"
+      ],
+      "canonical_items": [
+        {
+          "id": "F3-R",
+          "name": "Robotics build and test bench",
+          "bounds": [
+            29,
+            -22,
+            73,
+            22
+          ],
+          "height": 34,
+          "front": "W"
+        }
+      ],
+      "program_or_validation_note": "Role rotation and equitable participation are program practices, not guaranteed by furniture.",
+      "primary_image": "presentation/floor_3.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the fixed shared maker bench with open knee space and interchangeable designer, builder, tester and recorder role cards available to everyone."
+    },
+    {
+      "id": "R14",
+      "floor": 2,
+      "title": "Visiting scientist demonstrations",
+      "source_requirement": "R14: Scheduled opportunites for student to sign up for and to interact with STEM professionals",
+      "source_solution_column_f": "visting scientists and engineering demonstrations",
+      "solution_normalized": "Visiting scientists and engineering demonstrations",
+      "image_filename": "floor_2.png",
+      "coverage_type": "spatial + program",
+      "canonical_item_ids": [
+        "F2-D"
+      ],
+      "canonical_items": [
+        {
+          "id": "F2-D",
+          "name": "Visiting scientist demo bench",
+          "bounds": [
+            -27,
+            44,
+            27,
+            74
+          ],
+          "height": 34,
+          "front": "S"
+        }
+      ],
+      "program_or_validation_note": "Professional participation and mentoring events must be scheduled and staffed.",
+      "primary_image": "presentation/floor_2.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the canonical demonstration surface and presentation area with a visiting-scientist schedule, signup interface and prepared engineering demonstration object. No visiting person is present."
+    },
+    {
+      "id": "R15",
+      "floor": 1,
+      "title": "Community outreach",
+      "source_requirement": "R15: The Tree house program shall recurit student from local schoold and community regardless of their connection to Tufts university",
+      "source_solution_column_f": "run campain out reach to partner with public schools libraies and other communxites",
+      "solution_normalized": "Outreach campaign partnering with public schools, libraries and other communities",
+      "image_filename": "floor_1.png",
+      "coverage_type": "program; image-only information",
+      "canonical_item_ids": [
+        "F1-W"
+      ],
+      "canonical_items": [
+        {
+          "id": "F1-W",
+          "name": "Welcome and community counter",
+          "bounds": [
+            29,
+            -66,
+            73,
+            -36
+          ],
+          "height": 32,
+          "front": "N"
+        }
+      ],
+      "program_or_validation_note": "Actual outreach and partnerships are proposed operational actions.",
+      "primary_image": "presentation/floor_1.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the entry community information point with public-school, library and community outreach invitations and an open-participation message. Avoid invented institutional logos or claims of established partnerships."
+    },
+    {
+      "id": "R16",
+      "floor": 3,
+      "title": "Clear routes and storage",
+      "source_requirement": "R16: Pathways remain clear of triping hazord to mve safely between stations",
+      "source_solution_column_f": "non obstruced pathways, with non slip flooring and designated storage",
+      "solution_normalized": "Unobstructed pathways, non-slip flooring and designated storage",
+      "image_filename": "floor_3.png",
+      "coverage_type": "spatial + image detail",
+      "canonical_item_ids": [
+        "F3-S1",
+        "F3-S2"
+      ],
+      "canonical_items": [
+        {
+          "id": "F3-S1",
+          "name": "Designated project storage",
+          "bounds": [
+            -74,
+            -69,
+            -44,
+            -45
+          ],
+          "height": 32
+        },
+        {
+          "id": "F3-S2",
+          "name": "Materials and safety storage",
+          "bounds": [
+            44,
+            -69,
+            74,
+            -45
+          ],
+          "height": 32
+        }
+      ],
+      "program_or_validation_note": "The model represents a clear route; slip resistance and housekeeping require material and operating checks.",
+      "primary_image": "presentation/floor_3.png",
+      "supporting_image": "presentation/exterior.png",
+      "rendering_motif": "Show the continuous yellow-marked route beside the canonical closed storage and maker station. Show matte non-slip-looking flooring and no loose cords, bags or tools in the path."
+    },
+    {
+      "id": "R17",
+      "floor": 2,
+      "title": "Independent and group learning",
+      "source_requirement": "R17: Interior shall have group and individual learning spaces",
+      "source_solution_column_f": "indvidual learning pods/ collaberive team work benches",
+      "solution_normalized": "Individual learning pods / collaborative team workbenches",
+      "image_filename": "floor_2.png",
+      "coverage_type": "spatial",
+      "canonical_item_ids": [
+        "F2-I1",
+        "F2-I2",
+        "F2-C"
+      ],
+      "canonical_items": [
+        {
+          "id": "F2-I1",
+          "name": "Independent learning pod A",
+          "bounds": [
+            -73,
+            -49,
+            -29,
+            -5
+          ],
+          "height": 32,
+          "front": "E"
+        },
+        {
+          "id": "F2-I2",
+          "name": "Independent learning pod B",
+          "bounds": [
+            -73,
+            11,
+            -29,
+            55
+          ],
+          "height": 32,
+          "front": "E"
+        },
+        {
+          "id": "F2-C",
+          "name": "Collaborative adjustable table",
+          "bounds": [
+            29,
+            -32,
+            73,
+            12
+          ],
+          "height": 32,
+          "front": "W"
+        }
+      ],
+      "program_or_validation_note": "Both learning modes must remain usable during sessions.",
+      "primary_image": "presentation/floor_2.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the relationship between the canonical independent learning station to the shared workbench, with both in their fixed positions and distinct activity materials. Do not add an extra pod or table."
+    },
+    {
+      "id": "R18",
+      "floor": 1,
+      "title": "Privacy with supervision",
+      "source_requirement": "R18: Independent learning areas shall ogger students privacy while educators can still safely supervise them.",
+      "source_solution_column_f": "supervides learning alcoves with asjustable prvacy partitions",
+      "solution_normalized": "Supervised learning alcoves with adjustable privacy partitions",
+      "image_filename": "floor_1.png",
+      "coverage_type": "spatial + image detail",
+      "canonical_item_ids": [
+        "F1-Q",
+        "F1-QD"
+      ],
+      "canonical_items": [
+        {
+          "id": "F1-Q",
+          "name": "Quiet study alcove",
+          "bounds": [
+            -76,
+            28,
+            -25,
+            75
+          ],
+          "height": 40
+        },
+        {
+          "id": "F1-QD",
+          "name": "Quiet alcove desk",
+          "bounds": [
+            -73,
+            43,
+            -29,
+            71
+          ],
+          "height": 32,
+          "front": "S"
+        }
+      ],
+      "program_or_validation_note": "The supervision policy and adjustable screen operation require implementation beyond the simplified print.",
+      "primary_image": "presentation/floor_1.png",
+      "supporting_image": null,
+      "rendering_motif": "Show the canonical quiet alcove showing its partial-height adjustable privacy screen, open entry and a clear educator sightline. No sealed hidden room, extra wall or person."
+    }
+  ],
+  "version": "AERIE V",
+  "layout_source": "interiors/layout.json",
+  "geometry_status": "Canonical anchors refreshed from v5 layout; validation is reported separately.",
+  "printed_furniture": "Fixed-height connected T-leg desk supports; conceptual full-size adjustment is a design goal, not a printed mechanism.",
+  "table_construction": {
+    "minimum_front_width": 44,
+    "top_thickness": 3,
+    "feet_width": 4,
+    "feet_height": 2.5,
+    "upright_section": 4,
+    "top_bearing_depth": 2,
+    "rear_brace_section": 2,
+    "minimum_clear_knee_width": 32,
+    "checked_knee_depth": 20.5,
+    "checked_knee_height": 28.5,
+    "note": "All tables are independently floor-supported by two actual T-frames. No wall mounts or floating tops. Height adjustment is proposed full-scale functionality; printed heights are fixed."
+  }
+}

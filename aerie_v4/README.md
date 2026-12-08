@@ -1,5 +1,7 @@
 # AERIE IV — three-floor learning treehouse
 
+**Superseded by [AERIE V](../aerie_v5/README.md).** Use v5 for the 11-piece stacking trays, supported tables and corrected occupied-elevator clearance. This folder is retained as revision history.
+
 A removable three-story treehouse with one **manual elevator serving every floor**, a hollow bark-textured stump, and no ramps. Floor 1 is entry and independent study, Floor 2 is collaborative learning, and Floor 3 is a makerspace. Floors, wall rings and roof separate for interior viewing. Assembly uses printed pins and locating features, with no screws or required glue.
 
 The model measures **168 × 244 × 393 mm**, within the requested 16-inch cube. The largest individual STL dimension is **174 mm**, strictly below 175 mm. The complete assembly needs **20 printed pieces: 13 main components, six short joint pins and one elevator stop pin**. The optional fit coupon is extra.

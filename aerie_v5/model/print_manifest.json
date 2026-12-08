@@ -1,0 +1,134 @@
+{
+  "required_printed_pieces": 11,
+  "optional_coupon": 1,
+  "overall_mm": [
+    168.0,
+    244.0,
+    395.0
+  ],
+  "max_part_axis_mm": 174.0,
+  "records": [
+    {
+      "file": "required/01_hollow_bark_stump.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        161.70606994628906,
+        161.41445922851562,
+        80.0
+      ],
+      "sha256": "63acfa894d2c52281136f341db16f65c4fba5a2bf9369dc8bfdd0df339e7aaee"
+    },
+    {
+      "file": "required/F1_furnished_room_tray.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        106.0
+      ],
+      "sha256": "0b966410fa80f57428b472968472edeb3914230a508ef5d8abe8accd04a7d442"
+    },
+    {
+      "file": "required/F2_furnished_room_tray.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        106.0
+      ],
+      "sha256": "f07c968a56cc6e1c9e73e59dfb5161f296bd2eca6caa0ffa28471f1999fb2b9d"
+    },
+    {
+      "file": "required/F3_furnished_room_tray.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        106.0
+      ],
+      "sha256": "2e6df13d7fbb54ffb7990f303b011f251ca9a422eb9f7352cd6da5e674c475e3"
+    },
+    {
+      "file": "required/05_solar_roof.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        168.0,
+        168.0,
+        6.0
+      ],
+      "sha256": "d7f91e628100172f78d8e43454a718604da74ff945d8c1b647f94be2557b02c9"
+    },
+    {
+      "file": "required/06_elevator_tower_1.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        100.0,
+        86.0,
+        135.0
+      ],
+      "sha256": "6f37b27ee0e66b5de4b585ae5dff3727eb995882282c2b0cd7d957c8a1e8e464"
+    },
+    {
+      "file": "required/07_elevator_tower_2.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        100.0,
+        83.0,
+        109.0
+      ],
+      "sha256": "76934733a38dfd5651830dd8a11d1062b700fdec4b2421795bafbfb97268a93b"
+    },
+    {
+      "file": "required/08_elevator_tower_3.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        100.0,
+        83.0,
+        161.0
+      ],
+      "sha256": "ec35f69775a6dea7fb93c47a82eeae7c217e6b7097b3b146bcfc195c0806d880"
+    },
+    {
+      "file": "required/09_elevator_car.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        81.0,
+        61.0,
+        24.0
+      ],
+      "sha256": "2598b360eae7831c198c90aeee05fa3f615bd2eecde451b70f0ad488cd8193a7"
+    },
+    {
+      "file": "required/10_elevator_rear_cap.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        98.0,
+        41.5,
+        5.0
+      ],
+      "sha256": "0ba92af5c6c90538e7191fae4ecb77f0babd111c8cad8eb202a3be12f0ab6e19"
+    },
+    {
+      "file": "required/11_elevator_stop_pin.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        104.0,
+        10.0,
+        5.199999809265137
+      ],
+      "sha256": "25c93d74c844821081d0780e91c2e92348aacac0a0b5bded62503a779b03ee39"
+    },
+    {
+      "file": "optional/12_optional_fit_coupon.stl",
+      "copies": 1,
+      "dimensions_mm": [
+        28.0,
+        18.0,
+        6.0
+      ],
+      "sha256": "3c62d61201d8955b80197ecb276f5bcc3b8df100415b376cbab96326ba331ad5"
+    }
+  ],
+  "mating_interfaces": "furnished lower4.5mm exactly matches blank trays within0.02mm3 boolean tolerance",
+  "physical_print_tested": false
+}

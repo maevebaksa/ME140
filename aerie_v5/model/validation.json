@@ -1,0 +1,80 @@
+{
+  "checks": [
+    "All twelve STL designs reloaded: watertight, positive volume, one connected solid, every axis strictly below175mm; eleven required plus one optional coupon",
+    "All ten major assembled components checked pairwise for volumetric interference",
+    "Bare cab AND32\u00d748\u00d765mm occupied envelope swept ground-to-floor3 at1mm intervals over the entire0\u2013283mm deck-bottom travel",
+    "Both rail seams additionally checked at0.5mm increments while guides straddle the joints",
+    "Occupied32\u00d748\u00d765mm envelope swept from parked cab through each threshold and south doorway into every room, every2mm along the entry route",
+    "The sole removable stop pin checked at all three floor stops; walking surfaces meet the integral thresholds flush",
+    "All three tower sections haveflatZ=0 lowerdatums;45-degree support arms remain above their section bases",
+    "Furnished assembly also checked for the full occupied doorway-entry sweep at allthreefloors"
+  ],
+  "failures": [],
+  "physical_print_tested": false,
+  "units": "mm",
+  "overall_size_mm": [
+    168.0,
+    244.0,
+    395.0
+  ],
+  "required_printed_pieces": 11,
+  "optional_fit_coupon": 1,
+  "passenger_envelope_mm": [
+    32,
+    48,
+    65
+  ],
+  "occupied_travel_deck_bottom_mm": [
+    0,
+    283
+  ],
+  "occupied_plan_center_mm": [
+    0,
+    -120
+  ],
+  "legacy_cap_audit": {
+    "source": "Actual v4 assembled GLB cap mesh",
+    "underside_mm": 312,
+    "top_floor_mm": 288,
+    "clearance_above_floor_mm": 24,
+    "occupied_height_mm": 65,
+    "actual_occupied_intersection_mm3": 960.0,
+    "result": "FAIL: oldcapfrontbar intersectsoccupiedenvelope even thoughbarecabclears"
+  },
+  "v5_cap_audit": {
+    "underside_mm": 390,
+    "top_mm": 395,
+    "top_floor_mm": 288,
+    "underside_elevation_above_top_floor_mm": 102,
+    "occupied_top_mm": 353,
+    "underside_elevation_margin_above_occupied_top_mm": 37,
+    "occupied_intersection_mm3": 0.0,
+    "cap_solid_overlap_with_passenger_plan_extrusion_mm3": 0.0,
+    "result": "PASS: cap moved to roof height and front crossbarremoved; no capsold spansoccupiedplan"
+  },
+  "doorway_headroom_probe": [
+    {
+      "floor_top_mm": 80,
+      "confirmed_extra_headroom_mm": 22.75,
+      "first_collision_extra_height_mm": 23.0,
+      "probe_step_mm": 0.25
+    },
+    {
+      "floor_top_mm": 184,
+      "confirmed_extra_headroom_mm": 22.75,
+      "first_collision_extra_height_mm": 23.0,
+      "probe_step_mm": 0.25
+    },
+    {
+      "floor_top_mm": 288,
+      "confirmed_extra_headroom_mm": 22.75,
+      "first_collision_extra_height_mm": 23.0,
+      "probe_step_mm": 0.25
+    }
+  ],
+  "furnished_occupied_entry_tested": true,
+  "minimum_rail_running_clearance_per_side_mm": 0.5,
+  "peg_diametral_clearance_mm": 0.5,
+  "tray_registration_per_side_mm": 0.35,
+  "scope": "Geometric model checks for the stated hypothetical envelope, not real-building accessibility certification or a physical load test."
+}

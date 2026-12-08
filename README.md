@@ -1,15 +1,15 @@
-# ME140 — AERIE treehouse
+# ME140 — AERIE stacking treehouse
 
-Three removable room floors on a textured stump, with a manual elevator serving every floor. The final design and presentation images are in [aerie_v4](aerie_v4/README.md).
+The current design is [AERIE V](aerie_v5/README.md): three bento-style room trays, each with its floor, walls and supported furniture fused into one printable part. A taller manual elevator serves every floor, with the previous obstructing top crossbar removed.
 
-- Assembled envelope: **168 × 244 × 393 mm**.
-- **20 printed assembly pieces**, including six repeated joint pins and one elevator stop pin.
-- Largest individual STL axis: **174 mm**.
-- No glue or screws; removable registration joints and printed pins.
-- Four presentation images: exterior, welcome/study, learning, and makerspace.
+- **11 required pieces**, down from 20; no glue or screws.
+- **168 × 244 × 395 mm** assembled; largest STL axis **174 mm**.
+- Real T-frame tables with connected uprights and floor feet.
+- Four images rendered directly from the CAD, with **R numbers on individual callouts**.
+- Occupied lift travel and all three furnished entrances checked with a **32 × 48 × 65 mm** gauge.
 
-See [assembly and printing](aerie_v4/model/ASSEMBLY.md), [design goals](aerie_v4/docs/requirements-matrix.md), and [presentation images](aerie_v4/presentation).
+Download the [print pack](aerie_v5/AERIE_V_print_pack.zip) or [four presentation images](aerie_v5/AERIE_V_presentation_images.zip).
 
-Download the [print pack](aerie_v4/AERIE_print_pack.zip) or [four presentation images](aerie_v4/AERIE_presentation_images.zip).
+See [assembly and printing](aerie_v5/model/ASSEMBLY.md), [design-goal mapping](aerie_v5/docs/requirements-matrix.md), [validation findings](aerie_v5/docs/validation-report.md), and [images](aerie_v5/presentation).
 
-The furnished floor files replace the three plain floor plates; do not print both sets for one assembly. Print the optional fit coupon first. Digital geometry checks passed; physical fit has not yet been tested.
+Print the optional fit coupon first. Digital geometry checks passed; physical printing and fit remain untested. The older v4 folder is retained as revision history and is superseded by v5.

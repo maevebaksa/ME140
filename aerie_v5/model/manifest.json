@@ -1,0 +1,362 @@
+{
+  "units": "mm",
+  "assembly_bounds_mm": [
+    [
+      -84.0,
+      -160.0,
+      0.0
+    ],
+    [
+      84.0,
+      84.0,
+      395.0
+    ]
+  ],
+  "assembly_size_mm": [
+    168.0,
+    244.0,
+    395.0
+  ],
+  "floor_tops_mm": [
+    80.0,
+    184.0,
+    288.0
+  ],
+  "tray_scene_names": [
+    "02_room_tray_1",
+    "03_room_tray_2",
+    "04_room_tray_3"
+  ],
+  "floor_footprint_mm": 168,
+  "wall_inner_xy": [
+    -79,
+    79
+  ],
+  "wall_outer_xy": [
+    -82,
+    82
+  ],
+  "wall_height_mm": 99,
+  "wall_total_height_with_ridge_mm": 101,
+  "fused_tray_height_mm": 106,
+  "wall_ridge_height_mm": 2,
+  "receiving_groove_depth_mm": 2.25,
+  "receiving_groove_width_mm": 2.5,
+  "door": {
+    "wall": "south",
+    "center_x": 0,
+    "width": 50,
+    "jamb_height": 80,
+    "top_height": 88,
+    "top_chamfer": 8
+  },
+  "windows": {
+    "walls": [
+      "north",
+      "east",
+      "west"
+    ],
+    "centers": [
+      -40,
+      40
+    ],
+    "width": 38,
+    "sill": 27,
+    "top": 69,
+    "top_chamfer": 11
+  },
+  "roof_top_mm": 393,
+  "tower_cap_underside_mm": 390,
+  "tower_cap_top_mm": 395,
+  "tower_section_pitches_mm": [
+    130,
+    104,
+    156
+  ],
+  "tower_seams_mm": [
+    130,
+    234
+  ],
+  "elevator_stops_deck_bottom_mm": [
+    0,
+    75,
+    179,
+    283
+  ],
+  "passenger_envelope_mm": [
+    32,
+    48,
+    65
+  ],
+  "passenger_plan_center_mm": [
+    0,
+    -120
+  ],
+  "required_printed_pieces": 11,
+  "parts": [
+    {
+      "part": "01_hollow_bark_stump",
+      "dimensions_mm": [
+        161.70606994628906,
+        161.4144515991211,
+        80.0
+      ],
+      "stl_origin_in_design": [
+        -80.41813659667969,
+        -79.90376281738281,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print upright. Gradually tapered hollow interior; four integral 3.8 mm alignment pegs seat in the lower floor. No separate stump pins."
+    },
+    {
+      "part": "02_room_tray_1",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        106.0
+      ],
+      "stl_origin_in_design": [
+        -84.0,
+        -90.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        75.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "One fused floor-and-wall bento tray. Print flat underside on bed. Integral threshold; upper trays receive lower tray ridge in a shallow bottom groove. Blind sockets locate on tower-arm pegs. Lift vertically to detach. Local lintel supports may be needed; furnishings are replacement-tray geometry, not extra pieces."
+    },
+    {
+      "part": "03_room_tray_2",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        106.0
+      ],
+      "stl_origin_in_design": [
+        -84.0,
+        -90.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        179.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "One fused floor-and-wall bento tray. Print flat underside on bed. Integral threshold; upper trays receive lower tray ridge in a shallow bottom groove. Blind sockets locate on tower-arm pegs. Lift vertically to detach. Local lintel supports may be needed; furnishings are replacement-tray geometry, not extra pieces."
+    },
+    {
+      "part": "04_room_tray_3",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        106.0
+      ],
+      "stl_origin_in_design": [
+        -84.0,
+        -90.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        283.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "One fused floor-and-wall bento tray. Print flat underside on bed. Integral threshold; upper trays receive lower tray ridge in a shallow bottom groove. Blind sockets locate on tower-arm pegs. Lift vertically to detach. Local lintel supports may be needed; furnishings are replacement-tray geometry, not extra pieces."
+    },
+    {
+      "part": "05_solar_roof",
+      "dimensions_mm": [
+        168.0,
+        168.0,
+        6.0
+      ],
+      "stl_origin_in_design": [
+        -84.0,
+        -84.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        387.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Separate lift-off roof. Print flat underside on bed. Shallow underside groove accepts tray ridge; no protruding bottom collar or broad supported ceiling. Thin top panel grooves are decorative."
+    },
+    {
+      "part": "06_elevator_tower_1",
+      "dimensions_mm": [
+        100.0,
+        86.0,
+        135.0
+      ],
+      "stl_origin_in_design": [
+        -50.0,
+        -174.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print upright with flat base on bed. Two integral 4.8 mm pegs register each horizontal seam. 45-degree arms and integral pegs support and locate trays without loose pins. Seam positions keep arms above section bases. Deburr rails; C guides pass fixed outward stems."
+    },
+    {
+      "part": "07_elevator_tower_2",
+      "dimensions_mm": [
+        100.0,
+        83.0,
+        109.0
+      ],
+      "stl_origin_in_design": [
+        -50.0,
+        -171.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        14.0,
+        130.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print upright with flat base on bed. Two integral 4.8 mm pegs register each horizontal seam. 45-degree arms and integral pegs support and locate trays without loose pins. Seam positions keep arms above section bases. Deburr rails; C guides pass fixed outward stems."
+    },
+    {
+      "part": "08_elevator_tower_3",
+      "dimensions_mm": [
+        100.0,
+        83.0,
+        161.0
+      ],
+      "stl_origin_in_design": [
+        -50.0,
+        -171.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        14.0,
+        234.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print upright with flat base on bed. Two integral 4.8 mm pegs register each horizontal seam. 45-degree arms and integral pegs support and locate trays without loose pins. Seam positions keep arms above section bases. Deburr rails; C guides pass fixed outward stems."
+    },
+    {
+      "part": "09_elevator_car",
+      "dimensions_mm": [
+        81.0,
+        61.0,
+        24.0
+      ],
+      "stl_origin_in_design": [
+        -40.5,
+        -165.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        14.0,
+        75.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Load onto tower from above before fitting top cap. C-shaped sleeves clear the outer rail stems; 0.5 mm running clearance per side. Manual lift only. North side opens onto each integral floor threshold."
+    },
+    {
+      "part": "10_elevator_rear_cap",
+      "dimensions_mm": [
+        98.0,
+        41.5,
+        5.0
+      ],
+      "stl_origin_in_design": [
+        -49.0,
+        -171.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        14.0,
+        390.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Rear/side cap with two separated outboard guide keepers and a 63 mm open central span. No bar spans the passenger or floor-entry route. Seats over integral tower pegs. Remove to load car."
+    },
+    {
+      "part": "11_elevator_stop_pin",
+      "dimensions_mm": [
+        104.0,
+        10.0,
+        5.200000047683716
+      ],
+      "stl_origin_in_design": [
+        -54.0,
+        -5.0,
+        -1.2000000476837158
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print flat with D-shaped shaft flat on bed. The sole loose pin supports the manually moved cab at any of three floors. Grip permits removal while holding the cab."
+    },
+    {
+      "part": "12_optional_fit_coupon",
+      "dimensions_mm": [
+        28.0,
+        18.0,
+        6.0
+      ],
+      "stl_origin_in_design": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Optional: verify 3.8/4.8 mm integral peg fits and 7 mm guide clearance before full prints. Not counted among eleven required pieces."
+    }
+  ]
+}

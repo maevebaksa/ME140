@@ -1,0 +1,22 @@
+{
+  "version": "AERIE V",
+  "image_count": 4,
+  "style": "Concise R-number callouts placed procedurally around actual-CAD views; no people or extra close-ups.",
+  "floor_callouts": [
+    {"floor":1,"requirements":["R01"],"item_ids":["F1-H"],"title":"R01 — Diverse STEM stories","detail":"Interactive scientist exhibit"},
+    {"floor":1,"requirements":["R03","R09"],"item_ids":["F1-T"],"title":"R03 · R09 — Feedback + tutoring","detail":"Personal progress and one-to-one support"},
+    {"floor":1,"requirements":["R05","R18"],"item_ids":["F1-Q","F1-QD"],"title":"R05 · R18 — Calm + private study","detail":"Acoustic alcove, lighting and privacy screen"},
+    {"floor":1,"requirements":["R06","R15"],"item_ids":["F1-W"],"title":"R06 · R15 — Community access","detail":"Shuttle options and school/library outreach"},
+    {"floor":1,"requirements":["R08"],"item_ids":["F1-P"],"title":"R08 — Self-paced learning","detail":"Pause, repeat and continue at home"},
+    {"floor":2,"requirements":["R02","R17"],"item_ids":["F2-C","F2-I2"],"title":"R02 · R17 — Inclusive learning choices","detail":"Individual pods and shared workstations"},
+    {"floor":2,"requirements":["R07"],"item_ids":["F2-I1"],"title":"R07 — Adjustable challenge","detail":"Shared concept, multiple difficulty levels"},
+    {"floor":2,"requirements":["R11"],"item_ids":["F2-E"],"title":"R11 — Everyday-life science","detail":"Food chemistry and gardening"},
+    {"floor":2,"requirements":["R14"],"item_ids":["F2-D"],"title":"R14 — Visiting experts","detail":"Planned demonstrations and mentorship"},
+    {"floor":3,"requirements":["R04"],"item_ids":["F3-W"],"title":"R04 — Accessible workbench concept","detail":"Full-size height adjustment + clear approach"},
+    {"floor":3,"requirements":["R10","R13"],"item_ids":["F3-R"],"title":"R10 · R13 — Hands-on teamwork","detail":"Daily build/test activities and rotating roles"},
+    {"floor":3,"requirements":["R12"],"item_ids":["F3-F"],"title":"R12 — Open-ended makerspace","detail":"Prototype, test and refine"},
+    {"floor":3,"requirements":["R16"],"item_ids":["F3-S1","F3-S2"],"title":"R16 — Clear routes + storage","detail":"Non-slip floor concept and designated storage"}
+  ],
+  "operational_note": "Callouts identify intended design responses. Staffing, transport, outreach, curriculum and schedules are proposed services, not proof of existing operation. Printed table heights are fixed.",
+  "coverage": "Every R01–R18 appears once across the three floor views. Multiple item_ids can use a shared callout with more than one leader if needed."
+}

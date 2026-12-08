@@ -3,7 +3,10 @@
 !README.md
 !aerie_v4/
 !aerie_v4/**
+!aerie_v5/
+!aerie_v5/**
 aerie_v4/images/
 aerie_v4/process/
+aerie_v5/render/raw/
 **/__pycache__/
 **/*.pyc
