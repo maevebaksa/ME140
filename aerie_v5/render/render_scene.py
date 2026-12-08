@@ -98,11 +98,11 @@ if asset!='exterior':
             if item['id'] in ['F1-QD','F1-T','F1-P','F2-I1','F2-I2']:
                 cube('closed notebook '+item['id'],[cx-4,cy-3,top],[cx+4,cy+3,top+.7],'paper',.15)
                 cube('notebook spine '+item['id'],[cx-4,cy-3,top],[cx-3.5,cy+3,top+.75],'felt',.1)
-            if item['id']=='F1-W':
+            if item['id']=='F1-T':
                 for k in range(3):cube('community brochure',[cx-7+k*5,cy-3,top],[cx-3+k*5,cy+3,top+.3],'paper')
             if item['id']=='F2-C':
                 for k in range(4):cube('team task card',[cx-8+k*4,cy-5,top],[cx-5+k*4,cy+1,top+.1],'paper')
-            if item['id']=='F2-E':
+            if item['id']=='F2-C':
                 for k in range(3):
                     cube('seedling pot',[cx-7+k*5,cy-2,top],[cx-3+k*5,cy+2,top+3],'clay',.3)
                     cube('seedling stem',[cx-5.3+k*5,cy-.3,top+3],[cx-4.7+k*5,cy+.3,top+7],'green')

@@ -2,9 +2,9 @@
   "required_printed_pieces": 11,
   "optional_coupon": 1,
   "overall_mm": [
-    173.55911254882812,
-    246.60401153564453,
-    395.0
+    173.0,
+    246.5,
+    405.3462829589844
   ],
   "max_part_axis_mm": 174.0,
   "records": [
@@ -14,9 +14,9 @@
       "dimensions_mm": [
         161.70606994628906,
         161.41445922851562,
-        80.0
+        64.4000015258789
       ],
-      "sha256": "63acfa894d2c52281136f341db16f65c4fba5a2bf9369dc8bfdd0df339e7aaee"
+      "sha256": "1a4d955bc60ee5294e8a6b7e0ed3fddef885cd1ed5febbccf01c0dfa1a8a14bf"
     },
     {
       "file": "required/F1_furnished_room_tray.stl",
@@ -26,7 +26,7 @@
         174.0,
         106.0
       ],
-      "sha256": "c671b44991900d69baa5ac49842a95de5a9c0695fb31d50b4b82068d0dd0e057"
+      "sha256": "b40e9e0a642ae7f056635c0c17f00b60ac4ab03d556a5192b13214f235d15aed"
     },
     {
       "file": "required/F2_furnished_room_tray.stl",
@@ -36,7 +36,7 @@
         174.0,
         106.0
       ],
-      "sha256": "f442cddc681f9d01cb063a8945068b138a1bc5e012d24693ad843d4d4ef1f99c"
+      "sha256": "389cf0c445a25b0fa5bffe8f4399773b9c4f1ffc705eee6f4764fdf0779b1a1c"
     },
     {
       "file": "required/F3_furnished_room_tray.stl",
@@ -46,47 +46,47 @@
         174.0,
         106.0
       ],
-      "sha256": "70a01a6ec3ea9e94bc155d426bb75fa9c346009139de40f670714f0ee5997c0c"
+      "sha256": "2fe062fd570b0264133666fa8540514af69d99dd1a7ead53e217c7df7cfd52eb"
     },
     {
       "file": "required/05_solar_roof.stl",
       "copies": 1,
       "dimensions_mm": [
-        173.55911254882812,
-        173.38400268554688,
-        7.5
+        173.0,
+        173.0,
+        33.346282958984375
       ],
-      "sha256": "ab8136146fc5c580fb0fc21db4ccf58f64174ebea27f59894489bd227776cf18"
+      "sha256": "35f1bbe12f2f6c989ff18284e8355056cbd0c599a20cdda0df29061060990310"
     },
     {
       "file": "required/06_elevator_tower_1.stl",
       "copies": 1,
       "dimensions_mm": [
         100.0,
-        86.0,
-        135.0
+        106.0,
+        109.0
       ],
-      "sha256": "6f37b27ee0e66b5de4b585ae5dff3727eb995882282c2b0cd7d957c8a1e8e464"
+      "sha256": "3772de56b9bdb61a97c54fccc4c3fe3f946c34cbe1ba148fb189146b59454b20"
     },
     {
       "file": "required/07_elevator_tower_2.stl",
       "copies": 1,
       "dimensions_mm": [
         100.0,
-        83.0,
+        103.0,
         109.0
       ],
-      "sha256": "76934733a38dfd5651830dd8a11d1062b700fdec4b2421795bafbfb97268a93b"
+      "sha256": "0cf7cab476187c0326c7ece0b1206f194bd0aa449a0e6d76f0eb03733c5984d7"
     },
     {
       "file": "required/08_elevator_tower_3.stl",
       "copies": 1,
       "dimensions_mm": [
         100.0,
-        83.0,
-        161.0
+        103.0,
+        172.0
       ],
-      "sha256": "ec35f69775a6dea7fb93c47a82eeae7c217e6b7097b3b146bcfc195c0806d880"
+      "sha256": "f21d7d9ce5158e6a91bec8a9f50a9299e09123f60ce2ded0bc8595ceb6ad878e"
     },
     {
       "file": "required/09_elevator_car.stl",

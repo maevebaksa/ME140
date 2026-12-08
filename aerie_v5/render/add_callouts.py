@@ -19,10 +19,11 @@ def wrap(draw,text,font,width):
     if line:lines.append(line)
     return lines
 POSITIONS={
- 1:{'F1-Q':(75,350),'F1-H':(75,800),'F1-P':(75,1270),'F1-T':(1930,520),'F1-W':(1930,1260)},
- 2:{'F2-D':(75,350),'F2-I1':(75,1050),'F2-E':(1930,400),'F2-C':(1930,1050)},
- 3:{'F3-W':(75,800),'F3-S1':(75,1260),'F3-F':(1930,360),'F3-R':(1930,1050)}
+ 1:{'R05':(75,350),'R01':(75,800),'R08':(75,1270),'R03':(1930,520),'R06':(1930,1260)},
+ 2:{'R14':(75,350),'R07':(75,1050),'R11':(1930,400),'R02':(1930,1050)},
+ 3:{'R04':(75,800),'R16':(75,1260),'R12':(1930,360),'R10':(1930,1050)}
 }
+
 def callout(draw,xy,ids,title,detail,points):
     x,y=xy;w=385;left=x<1200
     draw.text((x,y),' / '.join(ids),font=ft(28,True),fill=ACCENT)
@@ -48,7 +49,7 @@ for n in [1,2,3]:
         key=c['item_ids'][0];title=c['title'].split('—',1)[-1].strip()
         # Two selected design motifs use one leader to avoid crossing the room.
         points=[anchors[key]]
-        callout(d,POSITIONS[n][key],c['requirements'],title,c['detail'],points)
+        callout(d,POSITIONS[n][c['requirements'][0]],c['requirements'],title,c['detail'],points)
     d.text((78,1738),'CAD cutaway · Walls clipped for visibility · Small props illustrative · Printed table heights fixed',font=ft(22),fill=MUTED)
     im.save(OUT/f'{asset}.png')
 
@@ -61,7 +62,7 @@ if args.asset in ['all','exterior']:
     callout(d,(75,470),['R04 / R16'],'Clear lift travel','Tall guide tower; no bar across the passenger space',[a['elevator']])
     callout(d,(1930,720),['ASSEMBLY'],'Bento-style rooms','Floor and walls print together; each room lifts off',[a['tray']])
     callout(d,(75,1250),['STRUCTURE'],'Hollow stump base','Bark texture with integral locating pegs',[a['stump']])
-    callout(d,(1930,300),['EXTERIOR'],'Faceted shell','Recessed panels and a removable solar-pattern roof',[a['roof']])
-    d.text((78,1738),'173.6 × 246.6 × 395 mm assembled · Largest printed part axis 174 mm · Manual elevator',font=ft(22),fill=MUTED)
+    callout(d,(1930,300),['EXTERIOR'],'Airfoil canopy','Thicker curved shell and triangular panel seams',[a['roof']])
+    d.text((78,1738),'173 × 246.5 × 405.3 mm assembled · Largest printed part axis 174 mm · Manual elevator',font=ft(22),fill=MUTED)
     im.save(OUT/'exterior.png')
 print('Presentation labels written:',args.asset)

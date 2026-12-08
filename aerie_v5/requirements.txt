@@ -2,3 +2,4 @@ numpy
 trimesh
 manifold3d
 Pillow
+shapely>=2.1

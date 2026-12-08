@@ -1,6 +1,6 @@
 # Printed furniture audit
 
-All **17 modeled furniture items** were checked, including **11 tables**. Each is a connected, watertight solid with positive-volume attachment to the room floor. Each table has two distinct foot-contact regions; none depends on a floating or edge-only connection.
+All **13 modeled furniture items** were checked, including **7 tables**. Each is a connected, watertight solid with positive-volume attachment to the room floor. Each table has two distinct foot-contact regions; none depends on a floating or edge-only connection.
 
 | Feature | Model size | Printing implication |
 |---|---|---|
@@ -8,8 +8,8 @@ All **17 modeled furniture items** were checked, including **11 tables**. Each i
 | Floor feet | 4 mm wide, 2.5 mm tall | Fused 0.25 mm into the floor |
 | Tabletop | 3 mm thick | Local support recommended below spans |
 | Rear stretcher | 2 × 2 mm | Smallest table section; handle gently during support removal |
-| Span between top bearings | 32–42 mm | Do not assume reliable support-free bridging |
-| Under-table tool access | At least 32 mm wide × 28.5 mm high | Access from the designated front, before stacking |
+| Span between top bearings | 40–48 mm | Do not assume reliable support-free bridging |
+| Under-table tool access | At least 40 mm wide × 28.5 mm high | Access from the designated front, before stacking |
 | Quiet partition | 3 mm thick | Continuous floor attachment, upright printing |
 | Cabinet envelopes | At least 8 mm in their narrow direction | Floor-supported blocks; slicer infill controls material use |
 

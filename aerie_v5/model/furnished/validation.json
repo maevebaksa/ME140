@@ -13,7 +13,7 @@
       "stl_origin_world_mm": [
         -84.0,
         -90.0,
-        75.0
+        60.0
       ],
       "watertight": true,
       "connected_components": 1,
@@ -22,107 +22,59 @@
       "tables": [
         {
           "id": "F1-QD",
-          "construction": "two floor-supported T-frames with rear stretcher",
-          "front": "S",
-          "front_width_mm": 44,
-          "depth_mm": 28,
+          "construction": "true wall-offset curved top and two floor-supported T frames",
+          "front": "E",
+          "front_width_mm": 52,
+          "depth_mm": 24,
+          "wall_offset_mm": 4,
+          "normal_worktop_depth_mm": 24,
           "clear_knee_mm": [
-            32,
+            40,
             20.5,
             28.5
           ],
           "floor_contact_centers_world": [
             [
-              -69.0,
-              57.0,
-              79.9
+              -62.331520311851456,
+              -4.003064750569952,
+              64.9
             ],
             [
-              -33.0,
-              57.0,
-              79.9
+              -53.59072018537928,
+              36.020576600578444,
+              64.9
             ]
           ],
           "table_connected_components": 1,
-          "knee_collision_mm3": 0.0
+          "knee_collision_mm3": 0
         },
         {
           "id": "F1-T",
-          "construction": "two floor-supported T-frames with rear stretcher",
-          "front": "S",
-          "front_width_mm": 44,
-          "depth_mm": 30,
+          "construction": "true wall-offset curved top and two floor-supported T frames",
+          "front": "W",
+          "front_width_mm": 52,
+          "depth_mm": 24,
+          "wall_offset_mm": 4,
+          "normal_worktop_depth_mm": 24,
           "clear_knee_mm": [
-            32,
+            40,
             20.5,
             28.5
           ],
           "floor_contact_centers_world": [
             [
-              33.0,
-              50.0,
-              79.9
+              62.331520311851435,
+              -4.0030647505699495,
+              64.9
             ],
             [
-              69.0,
-              50.0,
-              79.9
+              53.590720185379276,
+              36.020576600578444,
+              64.9
             ]
           ],
           "table_connected_components": 1,
-          "knee_collision_mm3": 0.0
-        },
-        {
-          "id": "F1-P",
-          "construction": "two floor-supported T-frames with rear stretcher",
-          "front": "N",
-          "front_width_mm": 44,
-          "depth_mm": 30,
-          "clear_knee_mm": [
-            32,
-            20.5,
-            28.5
-          ],
-          "floor_contact_centers_world": [
-            [
-              -33.0,
-              -51.0,
-              79.9
-            ],
-            [
-              -69.0,
-              -51.0,
-              79.9
-            ]
-          ],
-          "table_connected_components": 1,
-          "knee_collision_mm3": 0.0
-        },
-        {
-          "id": "F1-W",
-          "construction": "two floor-supported T-frames with rear stretcher",
-          "front": "N",
-          "front_width_mm": 44,
-          "depth_mm": 30,
-          "clear_knee_mm": [
-            32,
-            20.5,
-            28.5
-          ],
-          "floor_contact_centers_world": [
-            [
-              69.0,
-              -51.0,
-              79.9
-            ],
-            [
-              33.0,
-              -51.0,
-              79.9
-            ]
-          ],
-          "table_connected_components": 1,
-          "knee_collision_mm3": 0.0
+          "knee_collision_mm3": 0
         }
       ]
     },
@@ -137,7 +89,7 @@
       "stl_origin_world_mm": [
         -84.0,
         -90.0,
-        179.0
+        164.0
       ],
       "watertight": true,
       "connected_components": 1,
@@ -146,133 +98,87 @@
       "tables": [
         {
           "id": "F2-I1",
-          "construction": "two floor-supported T-frames with rear stretcher",
+          "construction": "true wall-offset curved top and two floor-supported T frames",
           "front": "E",
-          "front_width_mm": 44,
-          "depth_mm": 44,
+          "front_width_mm": 52,
+          "depth_mm": 24,
+          "wall_offset_mm": 4,
+          "normal_worktop_depth_mm": 24,
           "clear_knee_mm": [
-            32,
+            40,
             20.5,
             28.5
           ],
           "floor_contact_centers_world": [
             [
-              -51.0,
-              -45.0,
-              183.9
+              -58.80788215367047,
+              -17.008964470492455,
+              168.9
             ],
             [
-              -51.0,
-              -9.0,
-              183.9
-            ]
-          ],
-          "table_connected_components": 1,
-          "knee_collision_mm3": 0.0
-        },
-        {
-          "id": "F2-I2",
-          "construction": "two floor-supported T-frames with rear stretcher",
-          "front": "E",
-          "front_width_mm": 44,
-          "depth_mm": 44,
-          "clear_knee_mm": [
-            32,
-            20.5,
-            28.5
-          ],
-          "floor_contact_centers_world": [
-            [
-              -51.0,
-              15.0,
-              183.9
-            ],
-            [
-              -51.0,
-              51.0,
-              183.9
-            ]
-          ],
-          "table_connected_components": 1,
-          "knee_collision_mm3": 0.0
-        },
-        {
-          "id": "F2-C",
-          "construction": "two floor-supported T-frames with rear stretcher",
-          "front": "W",
-          "front_width_mm": 44,
-          "depth_mm": 44,
-          "clear_knee_mm": [
-            32,
-            20.5,
-            28.5
-          ],
-          "floor_contact_centers_world": [
-            [
-              51.0,
-              8.0,
-              183.9
-            ],
-            [
-              51.0,
-              -28.0,
-              183.9
-            ]
-          ],
-          "table_connected_components": 1,
-          "knee_collision_mm3": 0.0
-        },
-        {
-          "id": "F2-D",
-          "construction": "two floor-supported T-frames with rear stretcher",
-          "front": "S",
-          "front_width_mm": 54,
-          "depth_mm": 30,
-          "clear_knee_mm": [
-            42,
-            20.5,
-            28.5
-          ],
-          "floor_contact_centers_world": [
-            [
-              -23.0,
-              59.0,
-              183.9
-            ],
-            [
-              23.0,
-              59.0,
-              183.9
+              -60.09653573049683,
+              23.008189435490277,
+              168.9
             ]
           ],
           "table_connected_components": 1,
           "knee_collision_mm3": 0
         },
         {
-          "id": "F2-E",
-          "construction": "two floor-supported T-frames with rear stretcher",
-          "front": "S",
-          "front_width_mm": 44,
-          "depth_mm": 30,
+          "id": "F2-C",
+          "construction": "true wall-offset curved top and two floor-supported T frames",
+          "front": "W",
+          "front_width_mm": 52,
+          "depth_mm": 24,
+          "wall_offset_mm": 4,
+          "normal_worktop_depth_mm": 24,
           "clear_knee_mm": [
-            32,
+            40,
             20.5,
             28.5
           ],
           "floor_contact_centers_world": [
             [
-              33.0,
-              57.0,
-              183.9
+              58.80788215367046,
+              -17.008964470492455,
+              168.9
             ],
             [
-              69.0,
-              57.0,
-              183.9
+              60.09653573049683,
+              23.00818943549027,
+              168.9
             ]
           ],
           "table_connected_components": 1,
-          "knee_collision_mm3": 0.0
+          "knee_collision_mm3": 0
+        },
+        {
+          "id": "F2-D",
+          "construction": "true wall-offset curved top and two floor-supported T frames",
+          "front": "S",
+          "front_width_mm": 60,
+          "depth_mm": 24,
+          "wall_offset_mm": 4,
+          "normal_worktop_depth_mm": 24,
+          "clear_knee_mm": [
+            48,
+            20.5,
+            28.5
+          ],
+          "floor_contact_centers_world": [
+            [
+              -24.007619629261622,
+              59.018088369327884,
+              168.9
+            ],
+            [
+              24.007619629261626,
+              59.018088369327884,
+              168.9
+            ]
+          ],
+          "table_connected_components": 1,
+          "knee_collision_mm3": 0
         }
       ]
     },
@@ -287,7 +193,7 @@
       "stl_origin_world_mm": [
         -84.0,
         -90.0,
-        283.0
+        268.0
       ],
       "watertight": true,
       "connected_components": 1,
@@ -296,60 +202,64 @@
       "tables": [
         {
           "id": "F3-W",
-          "construction": "two floor-supported T-frames with rear stretcher",
+          "construction": "true wall-offset curved top and two floor-supported T frames",
           "front": "E",
-          "front_width_mm": 44,
-          "depth_mm": 44,
+          "front_width_mm": 52,
+          "depth_mm": 24,
+          "wall_offset_mm": 4,
+          "normal_worktop_depth_mm": 24,
           "clear_knee_mm": [
-            32,
+            40,
             20.5,
             28.5
           ],
           "floor_contact_centers_world": [
             [
-              -51.0,
-              -18.0,
-              287.9
+              -61.10591454599236,
+              -10.006100283930959,
+              272.9
             ],
             [
-              -51.0,
-              18.0,
-              287.9
+              -57.183189790561705,
+              30.01371520191245,
+              272.9
             ]
           ],
           "table_connected_components": 1,
-          "knee_collision_mm3": 0.0
+          "knee_collision_mm3": 0
         },
         {
           "id": "F3-R",
-          "construction": "two floor-supported T-frames with rear stretcher",
+          "construction": "true wall-offset curved top and two floor-supported T frames",
           "front": "W",
-          "front_width_mm": 44,
-          "depth_mm": 44,
+          "front_width_mm": 52,
+          "depth_mm": 24,
+          "wall_offset_mm": 4,
+          "normal_worktop_depth_mm": 24,
           "clear_knee_mm": [
-            32,
+            40,
             20.5,
             28.5
           ],
           "floor_contact_centers_world": [
             [
-              51.0,
-              18.0,
-              287.9
+              61.10591454599238,
+              -10.006100283930959,
+              272.9
             ],
             [
-              51.0,
-              -18.0,
-              287.9
+              57.183189790561705,
+              30.013715201912447,
+              272.9
             ]
           ],
           "table_connected_components": 1,
-          "knee_collision_mm3": 0.0
+          "knee_collision_mm3": 0
         }
       ]
     }
   ],
-  "table_count": 11,
+  "table_count": 7,
   "all_tables_physically_floor_supported": true,
   "printing": "Fused floors+walls+T-leg furniture. Localized supports beneath table tops/bearing beams may be required. No extra printed furniture pieces."
 }

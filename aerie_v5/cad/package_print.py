@@ -36,8 +36,11 @@ text='\n'.join(lines)+'\n';(MODEL/'PRINT_LIST.md').write_text(text,encoding='utf
 files['PRINT_LIST.md']=text.encode('utf-8')
 for name in ['ASSEMBLY.md','print_manifest.json','validation.json']:files[name]=(MODEL/name).read_bytes()
 files['reference/furnished_validation.json']=(MODEL/'furnished/validation.json').read_bytes()
+files['TEARDROP_REVISION.md']=(ROOT/'docs/teardrop-revision.md').read_bytes()
 files['FURNITURE_PRINTABILITY.md']=(ROOT/'docs/furniture-printability.md').read_bytes()
 files['reference/furniture_printability_audit.json']=(MODEL/'furnished/printability_audit.json').read_bytes()
+files['reference/desk_access_validation.json']=(MODEL/'furnished/desk_access_validation.json').read_bytes()
+files['DESK_ACCESS.md']=(ROOT/'docs/desk-access.md').read_bytes()
 files['reference/AERIE_V_furnished.glb']=(MODEL/'furnished/AERIE_V_furnished.glb').read_bytes()
 target=ROOT/'AERIE_V_print_pack.zip'
 with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:

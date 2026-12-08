@@ -1,8 +1,10 @@
 # Photorealistic presentation images and CAD references
 
-The four final PNGs in `presentation/` are ImageGen edits guided by CAD references and the canonical furniture layout. They retain the approved natural daylight, wood surfaces, restrained colors and R-number callouts. The latest edits round the room corners and show the shallow organic canopy. Prompts are recorded in `photoreal_prompts.json`.
+The four final PNGs in `presentation/` are ImageGen edits guided by CAD references and the canonical furniture layout. They retain the approved natural daylight, wood surfaces, restrained colors and R-number callouts. The latest revision follows the teardrop CAD shell, repositions furniture inside its curved boundary, and shows the Whale-inspired triangular-panel dome. Prompts are recorded in `final_contour_airfoil_prompts.json`.
 
 Major furniture counts, positions, supports, entrances and callout text were visually reviewed. CAD remains authoritative for exact geometry; generated presentation views are not metrology images. Fine equipment, books, plants, finishes, drawer seams, scientist portraits and route markings are illustrative and omitted from the printable meshes.
+
+The final floor images contain two, three and two curved desks respectively. All follow the modeled wall-offset contours and preserve a clear central approach. The makerspace's yellow route marking edit is recorded separately in `route_marking_prompt.txt`. Final assets were produced with the built-in ImageGen tool.
 
 The interior scenes are cutaways: north wall clipped to 75 mm, side walls to 30 mm and south wall to 5 mm above the floor. Actual printed walls remain full height. A 0.01 mm display-only material split prevents coincident surfaces between the floor and wall meshes.
 

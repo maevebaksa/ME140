@@ -18,9 +18,9 @@ for floor in mod.LAYOUT['floors']:
         components=contact.split()
         row={'id':item['id'],'kind':item['kind'],'single_watertight_solid':True,'floor_embed_mm':.25,'floor_contact_area_mm2':float(contact.volume/.15),'floor_contact_regions':len(components)}
         if item['kind']=='table':
-            w,d,_=mod.table_coords(item,z)
+            w=check['front_width_mm'];d=check['depth_mm']
             assert len(components)==2,(item['id'],'expected two independent foot contacts')
-            assert min(c.volume/.15 for c in components)>90
+            assert min(c.volume/.15 for c in components)>70
             row.update({'uprights_mm':[4,4],'feet_width_mm':4,'feet_height_mm':2.5,'tabletop_mm':3,'rear_stretcher_mm':[2,2],'clear_span_between_top_bearings_mm':w-12,'bearing_cantilever_each_side_of_column_mm':(d-8)/2,'support_removal_opening_mm':[w-12,28.5],'support_guidance':'Localized support under tabletop and projecting upper bearing beams. Accessible from designated front between T frames; remove before stacking. Do not assume a support-free bridge.'})
         elif item['kind']=='alcove':row.update({'partition_thickness_mm':3,'support_guidance':'Vertical partition fused continuously to floor; no support needed for partition.'})
         else:row.update({'minimum_plan_width_mm':min(item['bounds'][2]-item['bounds'][0],item['bounds'][3]-item['bounds'][1]),'support_guidance':'Solid cabinet envelope on floor; slicer infill controls material use. No unsupported shelf details.'})

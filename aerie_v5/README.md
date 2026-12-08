@@ -1,8 +1,8 @@
 # AERIE V — stackable learning treehouse
 
-Three furnished rooms stack like bento boxes above a bark-textured stump. Each room's floor, walls and major furnishings form **one printed part**. Rounded room corners and a shallow asymmetric canopy soften the exterior. Lift off the roof and room modules to see the interiors. A manual elevator serves ground and all three floors; there are no ramps, screws or required glued joints.
+Three furnished rooms stack like bento boxes above a bark-textured stump. Each room's floor, walls and major furnishings form **one printed part**. A continuous teardrop plan narrows toward the elevator; a thicker airfoil-profile, triangular-panel canopy takes its cue from Budapest’s Bálna. Lift off the roof and room modules to see the interiors. A manual elevator serves ground and all three floors; there are no ramps, screws or required glued joints.
 
-The assembly is **173.6 × 246.6 × 395 mm**, within the 406.4 mm (16-inch) cube. Every individual STL axis is below 175 mm; the maximum is **174 mm**. Print **11 pieces**: stump, three room trays, roof, three elevator tower sections, elevator car, rear cap and one removable stop pin. The fit coupon is optional and extra. Alignment pegs and tray sockets are integral, so no separate floor-joint pins are needed.
+The assembly is **173 × 246.5 × 405.3 mm**, within the 406.4 mm (16-inch) cube. Every individual STL axis is below 175 mm; the maximum is **174 mm**. Print **11 pieces**: stump, three room trays, roof, three elevator tower sections, elevator car, rear cap and one removable stop pin. The fit coupon is optional and extra. Alignment pegs and tray sockets are integral, so no separate floor-joint pins are needed.
 
 ## Four presentation views
 
@@ -21,7 +21,7 @@ Desks have connected tabletop-to-leg-to-foot supports, not floating tops or disc
 
 ## Printing and assembly
 
-Use the [assembly guide](model/ASSEMBLY.md) for quantities, orientations, fit clearances and removable joints. Import at **100% scale in millimetres**. Print the fit coupon before the complete set and inspect the slicer preview for localized tabletop or opening supports. Fused furniture reduces assembly count but does not make the rooms support-free. The [furniture printability audit](docs/furniture-printability.md) checked all 17 furnishings, including 11 tables. Their 32–42 mm underside spans need localized removable supports. Clean and deburr locating pegs, sockets and elevator guides; do not force a tight fit.
+Use the [assembly guide](model/ASSEMBLY.md) for quantities, orientations, fit clearances and removable joints. Import at **100% scale in millimetres**. Print the fit coupon before the complete set and inspect the slicer preview for localized tabletop or opening supports. Fused furniture reduces assembly count but does not make the rooms support-free. The [furniture printability audit](docs/furniture-printability.md) checked all 13 furnishings, including 7 tables. Their 40–48 mm underside spans need localized removable supports. Clean and deburr locating pegs, sockets and elevator guides; do not force a tight fit.
 
 The elevator is manually slid and supported by the removable stop pin. Its rear/side cap avoids a front crossbar through the occupied path. The tower and room modules locate through integral pegs and gravity-seated joints. Support the base components when handling the assembly; the stack is deliberately separable.
 
@@ -38,3 +38,7 @@ The editable source generates mesh CAD. Individual STLs are for printing; assemb
 Download the [11-piece print pack](AERIE_V_print_pack.zip) and [four presentation images](AERIE_V_presentation_images.zip).
 
 To rebuild: install `requirements.txt`, run `cad/build_model.py`, then `interiors/build_interiors.py`, then `cad/validate_model.py`, `cad/audit_furniture_printability.py` and `cad/package_print.py`. Render with Blender 4.5 using `render/render_scene.py` once per asset (`floor_1`, `floor_2`, `floor_3`, `exterior`), then run `render/add_callouts.py`. The label script uses Windows Segoe UI; adjust its font paths on other systems. See [rendering notes](render/README.md).
+
+See the [teardrop revision notes](docs/teardrop-revision.md) for the sketch, Bálna reference, changed furniture layout and printable roof treatment.
+
+The seven desks follow true offsets of the wall contour, with four former stations combined into shared functions to free the central approach. See [desk entry/exit checks](docs/desk-access.md). The thicker canopy is approximately 33.3 mm high; the stump is lowered to 60 mm so all three room heights stay unchanged within the 16-inch limit.

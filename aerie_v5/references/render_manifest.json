@@ -1,7 +1,7 @@
 [
   {
     "floor": 1,
-    "world_walking_z": 80,
+    "world_walking_z": 65,
     "glb": "references/floor_1_cutaway.glb",
     "object_names": [
       "floor_1_base",
@@ -12,31 +12,23 @@
       "F1-T_top",
       "F1-T_frame",
       "F1-H_body",
-      "F1-H_top",
-      "F1-P_top",
-      "F1-P_frame",
-      "F1-W_top",
-      "F1-W_frame"
+      "F1-H_top"
     ],
     "bounds_source": "interiors/layout.json"
   },
   {
     "floor": 2,
-    "world_walking_z": 184,
+    "world_walking_z": 169,
     "glb": "references/floor_2_cutaway.glb",
     "object_names": [
       "floor_2_base",
       "floor_2_walls_cutaway",
       "F2-I1_top",
       "F2-I1_frame",
-      "F2-I2_top",
-      "F2-I2_frame",
       "F2-C_top",
       "F2-C_frame",
       "F2-D_top",
       "F2-D_frame",
-      "F2-E_top",
-      "F2-E_frame",
       "F2-S_body",
       "F2-S_top"
     ],
@@ -44,7 +36,7 @@
   },
   {
     "floor": 3,
-    "world_walking_z": 288,
+    "world_walking_z": 273,
     "glb": "references/floor_3_cutaway.glb",
     "object_names": [
       "floor_3_base",

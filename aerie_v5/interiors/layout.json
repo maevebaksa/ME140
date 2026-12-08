@@ -1,34 +1,362 @@
 {
-  "version":"AERIE-V",
-  "units":"model millimetres",
-  "scale":"1:24 interpretive display model",
-  "orientation":"North is +Y/top. Elevator entrance is south/bottom. East is +X/right.",
-  "room":{"inner_bounds":[-79,-79,79,79],"outer_floor_bounds":[-84,-90,84,84],"wall_height":99,"door":{"side":"south","width":50,"height":88},"windows":{"sides":["north","east","west"],"centers":[-40,40],"width":38,"sill":27,"top":69},"clear_central_route":[-22,-79,22,40]},
-  "palette":{"walls":"warm off-white plaster and off-white powder-coated edges","floor":"muted gray non-slip linoleum","tabletops":"light birch plywood with visible layered edge","frames":"off-white powder-coated steel T-leg frames with floor feet","acoustic":"muted blue-gray felt","cabinets":"neutral charcoal-gray storage","route":"thin yellow edge markings, kept unobstructed"},
-  "table_construction":{"minimum_front_width":44,"top_thickness":3,"feet_width":4,"feet_height":2.5,"upright_section":4,"top_bearing_depth":2,"rear_brace_section":2,"minimum_clear_knee_width":32,"checked_knee_depth":20.5,"checked_knee_height":28.5,"note":"All tables are independently floor-supported by two actual T-frames. No wall mounts or floating tops. Height adjustment is proposed full-scale functionality; printed heights are fixed."},
-  "floors":[
-    {"id":1,"name":"Welcome + independent study","walking_z":80,"items":[
-      {"id":"F1-Q","name":"Quiet study alcove","kind":"alcove","bounds":[-76,28,-25,75],"height":40,"requirements":["R05","R18"],"description":"NW low L-shaped acoustic partition, north and east edges, open south approach, supervision-friendly height"},
-      {"id":"F1-QD","name":"Quiet alcove desk","kind":"table","bounds":[-73,43,-29,71],"height":32,"front":"S","requirements":["R05","R18"]},
-      {"id":"F1-T","name":"Tutor and feedback table","kind":"table","bounds":[29,35,73,65],"height":32,"front":"S","requirements":["R03","R09"]},
-      {"id":"F1-H","name":"STEM history exhibit","kind":"cabinet","bounds":[-77,-10,-69,18],"height":42,"requirements":["R01"],"description":"Narrow west-center exhibit; diverse scientist wall graphics and touch display are render-only details"},
-      {"id":"F1-P","name":"Self-paced learning station","kind":"table","bounds":[-73,-66,-29,-36],"height":32,"front":"N","requirements":["R08"],"description":"SW station faces north into the room, with pause/repeat/take-home material"},
-      {"id":"F1-W","name":"Welcome and community counter","kind":"table","bounds":[29,-66,73,-36],"height":32,"front":"N","requirements":["R06","R15"],"description":"SE station faces north; community shuttle, school/library outreach information"}
-    ]},
-    {"id":2,"name":"Collaborative learning lab","walking_z":184,"items":[
-      {"id":"F2-I1","name":"Independent learning pod A","kind":"table","bounds":[-73,-49,-29,-5],"height":32,"front":"E","requirements":["R07","R17"],"description":"West lower station faces the central aisle; Explore/Build/Extend activity levels"},
-      {"id":"F2-I2","name":"Independent learning pod B","kind":"table","bounds":[-73,11,-29,55],"height":32,"front":"E","requirements":["R08","R17"],"description":"West upper station faces the central aisle; self-paced instructions"},
-      {"id":"F2-C","name":"Collaborative adjustable table","kind":"table","bounds":[29,-32,73,12],"height":32,"front":"W","requirements":["R02","R13","R17"],"description":"East center table faces central aisle; inclusive projects and adaptable team roles"},
-      {"id":"F2-D","name":"Visiting scientist demo bench","kind":"table","bounds":[-27,44,27,74],"height":34,"front":"S","requirements":["R14"],"description":"North demonstration bench with open knee space; visiting scientist program"},
-      {"id":"F2-E","name":"Everyday science bench","kind":"table","bounds":[29,42,73,72],"height":32,"front":"S","requirements":["R11"],"description":"NE everyday chemistry and gardening experiments"},
-      {"id":"F2-S","name":"Activity kit storage","kind":"cabinet","bounds":[-75,-75,-49,-55],"height":26,"requirements":["R07","R16"]}
-    ]},
-    {"id":3,"name":"Makerspace + workshop","walking_z":288,"items":[
-      {"id":"F3-W","name":"Adjustable maker workbench","kind":"table","bounds":[-73,-22,-29,22],"height":34,"front":"E","requirements":["R04","R12"]},
-      {"id":"F3-R","name":"Robotics build and test bench","kind":"table","bounds":[29,-22,73,22],"height":34,"front":"W","requirements":["R10","R13"]},
-      {"id":"F3-F","name":"Fabrication equipment counter","kind":"cabinet","bounds":[-65,53,65,73],"height":30,"requirements":["R12"],"description":"North fabrication counter; small equipment is render-only, with no additional printed pieces"},
-      {"id":"F3-S1","name":"Designated project storage","kind":"cabinet","bounds":[-74,-69,-44,-45],"height":32,"requirements":["R16"]},
-      {"id":"F3-S2","name":"Materials and safety storage","kind":"cabinet","bounds":[44,-69,74,-45],"height":32,"requirements":["R16"]}
-    ]}
+  "version": "AERIE-V",
+  "units": "model millimetres",
+  "scale": "1:24 interpretive display model",
+  "orientation": "North is +Y/top. Elevator entrance is south/bottom. East is +X/right.",
+  "room": {
+    "inner_bounds": [
+      -79,
+      -79,
+      79,
+      79
+    ],
+    "outer_floor_bounds": [
+      -84,
+      -90,
+      84,
+      84
+    ],
+    "wall_height": 99,
+    "door": {
+      "side": "south",
+      "width": 50,
+      "height": 88
+    },
+    "windows": {
+      "sides": [
+        "north",
+        "east",
+        "west"
+      ],
+      "centers": [
+        -40,
+        40
+      ],
+      "width": 30,
+      "sill": 27,
+      "top": 69
+    },
+    "clear_central_route": [
+      -22,
+      -79,
+      22,
+      40
+    ],
+    "profile": "Continuous teardrop; exact boundary defined by cad/build_model.py teardrop_outline. Bounds are envelope only."
+  },
+  "palette": {
+    "walls": "warm off-white plaster and off-white powder-coated edges",
+    "floor": "muted gray non-slip linoleum",
+    "tabletops": "light birch plywood with visible layered edge",
+    "frames": "off-white powder-coated steel T-leg frames with floor feet",
+    "acoustic": "muted blue-gray felt",
+    "cabinets": "neutral charcoal-gray storage",
+    "route": "thin yellow edge markings, kept unobstructed"
+  },
+  "table_construction": {
+    "minimum_front_width": 44,
+    "top_thickness": 3,
+    "feet_width": 4,
+    "feet_height": 2.5,
+    "upright_section": 4,
+    "top_bearing_depth": 2,
+    "rear_brace_section": 2,
+    "minimum_clear_knee_width": 32,
+    "checked_knee_depth": 20.5,
+    "checked_knee_height": 28.5,
+    "note": "All tables are independently floor-supported by two actual T-frames. No wall mounts or floating tops. Height adjustment is proposed full-scale functionality; printed heights are fixed.",
+    "plan": "True contour-offset worktops: back edge 4 mm from inner wall, front edge 28 mm from inner wall, 24 mm normal depth; supports follow the same contour."
+  },
+  "floors": [
+    {
+      "id": 1,
+      "name": "Welcome + independent study",
+      "walking_z": 65,
+      "items": [
+        {
+          "id": "F1-Q",
+          "name": "Quiet study alcove",
+          "kind": "alcove",
+          "bounds": [
+            -78.39980576514577,
+            -13.0,
+            -63.01690667249328,
+            45.0
+          ],
+          "height": 40,
+          "requirements": [
+            "R05",
+            "R18"
+          ],
+          "description": "Curved acoustic back screen parallel to the west wall, open toward central aisle",
+          "front": "S",
+          "back": "W",
+          "contour_side": "W",
+          "contour_range": [
+            -13,
+            45
+          ]
+        },
+        {
+          "id": "F1-QD",
+          "name": "Quiet alcove desk",
+          "kind": "table",
+          "bounds": [
+            -74.9987051009718,
+            -10.0,
+            -31.762025969055237,
+            42.0
+          ],
+          "height": 32,
+          "front": "E",
+          "requirements": [
+            "R05",
+            "R18",
+            "R08"
+          ],
+          "contour_side": "W",
+          "contour_range": [
+            -10,
+            42
+          ]
+        },
+        {
+          "id": "F1-T",
+          "name": "Tutor and feedback table",
+          "kind": "table",
+          "bounds": [
+            31.762025969055237,
+            -10.0,
+            74.9987051009718,
+            42.0
+          ],
+          "height": 32,
+          "front": "W",
+          "requirements": [
+            "R03",
+            "R09",
+            "R06",
+            "R15"
+          ],
+          "contour_side": "E",
+          "contour_range": [
+            -10,
+            42
+          ]
+        },
+        {
+          "id": "F1-H",
+          "name": "STEM history exhibit",
+          "kind": "cabinet",
+          "bounds": [
+            -59,
+            -47,
+            -51,
+            -24
+          ],
+          "height": 42,
+          "requirements": [
+            "R01"
+          ],
+          "description": "Narrow west-center exhibit; diverse scientist wall graphics and touch display are render-only details",
+          "front": "S"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Collaborative learning lab",
+      "walking_z": 169,
+      "items": [
+        {
+          "id": "F2-I1",
+          "name": "Independent learning pod A",
+          "kind": "table",
+          "bounds": [
+            -74.9987051009718,
+            -23.0,
+            -42.49934281973857,
+            29.0
+          ],
+          "height": 32,
+          "front": "E",
+          "requirements": [
+            "R07",
+            "R08",
+            "R17"
+          ],
+          "description": "West lower station faces the central aisle; Explore/Build/Extend activity levels",
+          "contour_side": "W",
+          "contour_range": [
+            -23,
+            29
+          ]
+        },
+        {
+          "id": "F2-C",
+          "name": "Collaborative adjustable table",
+          "kind": "table",
+          "bounds": [
+            42.49934281973857,
+            -23.0,
+            74.9987051009718,
+            29.0
+          ],
+          "height": 32,
+          "front": "W",
+          "requirements": [
+            "R02",
+            "R13",
+            "R17",
+            "R11"
+          ],
+          "description": "East center table faces central aisle; inclusive projects and adaptable team roles",
+          "contour_side": "E",
+          "contour_range": [
+            -23,
+            29
+          ]
+        },
+        {
+          "id": "F2-D",
+          "name": "Visiting scientist demo bench",
+          "kind": "table",
+          "bounds": [
+            -30.0,
+            43.13920490428028,
+            30.0,
+            74.99905590740737
+          ],
+          "height": 34,
+          "front": "S",
+          "requirements": [
+            "R14"
+          ],
+          "description": "North demonstration bench with open knee space; visiting scientist program",
+          "contour_side": "N",
+          "contour_range": [
+            -30,
+            30
+          ]
+        },
+        {
+          "id": "F2-S",
+          "name": "Activity kit storage",
+          "kind": "cabinet",
+          "bounds": [
+            -42,
+            -63,
+            -25,
+            -48
+          ],
+          "height": 26,
+          "requirements": [
+            "R07",
+            "R16"
+          ],
+          "front": "S"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Makerspace + workshop",
+      "walking_z": 273,
+      "items": [
+        {
+          "id": "F3-W",
+          "name": "Adjustable maker workbench",
+          "kind": "table",
+          "bounds": [
+            -74.9987051009718,
+            -16.0,
+            -38.90710948651918,
+            36.0
+          ],
+          "height": 34,
+          "front": "E",
+          "requirements": [
+            "R04",
+            "R12"
+          ],
+          "contour_side": "W",
+          "contour_range": [
+            -16,
+            36
+          ]
+        },
+        {
+          "id": "F3-R",
+          "name": "Robotics build and test bench",
+          "kind": "table",
+          "bounds": [
+            38.90710948651918,
+            -16.0,
+            74.9987051009718,
+            36.0
+          ],
+          "height": 34,
+          "front": "W",
+          "requirements": [
+            "R10",
+            "R13"
+          ],
+          "contour_side": "E",
+          "contour_range": [
+            -16,
+            36
+          ]
+        },
+        {
+          "id": "F3-F",
+          "name": "Fabrication equipment counter",
+          "kind": "cabinet",
+          "bounds": [
+            -47,
+            53,
+            47,
+            65
+          ],
+          "height": 30,
+          "requirements": [
+            "R12"
+          ],
+          "description": "North fabrication counter; small equipment is render-only, with no additional printed pieces",
+          "front": "S"
+        },
+        {
+          "id": "F3-S1",
+          "name": "Designated project storage",
+          "kind": "cabinet",
+          "bounds": [
+            -47,
+            -53,
+            -25,
+            -34
+          ],
+          "height": 32,
+          "requirements": [
+            "R16"
+          ],
+          "front": "S"
+        },
+        {
+          "id": "F3-S2",
+          "name": "Materials and safety storage",
+          "kind": "cabinet",
+          "bounds": [
+            25,
+            -53,
+            47,
+            -34
+          ],
+          "height": 32,
+          "requirements": [
+            "R16"
+          ],
+          "front": "S"
+        }
+      ]
+    }
   ]
 }

@@ -31,10 +31,10 @@
           "id": "F1-H",
           "name": "STEM history exhibit",
           "bounds": [
-            -77,
-            -10,
-            -69,
-            18
+            -59,
+            -47,
+            -51,
+            -24
           ],
           "height": 42
         }
@@ -61,13 +61,12 @@
           "id": "F2-C",
           "name": "Collaborative adjustable table",
           "bounds": [
-            29,
-            -32,
-            73,
-            12
+            42.49934281973857,
+            -23.0,
+            74.9987051009718,
+            29.0
           ],
-          "height": 32,
-          "front": "W"
+          "height": 32
         }
       ],
       "program_or_validation_note": "Inclusive language and participation policies must be implemented in actual activities.",
@@ -92,13 +91,12 @@
           "id": "F1-T",
           "name": "Tutor and feedback table",
           "bounds": [
-            29,
-            35,
-            73,
-            65
+            31.762025969055237,
+            -10.0,
+            74.9987051009718,
+            42.0
           ],
-          "height": 32,
-          "front": "S"
+          "height": 32
         }
       ],
       "program_or_validation_note": "The room provides a setting; constructive educator feedback requires real program delivery.",
@@ -123,13 +121,12 @@
           "id": "F3-W",
           "name": "Adjustable maker workbench",
           "bounds": [
-            -73,
-            -22,
-            -29,
-            22
+            -74.9987051009718,
+            -16.0,
+            -38.90710948651918,
+            36.0
           ],
-          "height": 34,
-          "front": "E"
+          "height": 34
         }
       ],
       "program_or_validation_note": "Adjustability and accessible clearance are represented; small printed furniture need not mechanically adjust.",
@@ -155,10 +152,10 @@
           "id": "F1-Q",
           "name": "Quiet study alcove",
           "bounds": [
-            -76,
-            28,
-            -25,
-            75
+            -78.39980576514577,
+            -13.0,
+            -63.01690667249328,
+            45.0
           ],
           "height": 40
         },
@@ -166,13 +163,12 @@
           "id": "F1-QD",
           "name": "Quiet alcove desk",
           "bounds": [
-            -73,
-            43,
-            -29,
-            71
+            -74.9987051009718,
+            -10.0,
+            -31.762025969055237,
+            42.0
           ],
-          "height": 32,
-          "front": "S"
+          "height": 32
         }
       ],
       "program_or_validation_note": "Acoustic performance and lighting control operation need real-system verification.",
@@ -190,20 +186,19 @@
       "image_filename": "floor_1.png",
       "coverage_type": "program; image-only information",
       "canonical_item_ids": [
-        "F1-W"
+        "F1-T"
       ],
       "canonical_items": [
         {
-          "id": "F1-W",
-          "name": "Welcome and community counter",
+          "id": "F1-T",
+          "name": "Tutor and feedback table",
           "bounds": [
-            29,
-            -66,
-            73,
-            -36
+            31.762025969055237,
+            -10.0,
+            74.9987051009718,
+            42.0
           ],
-          "height": 32,
-          "front": "N"
+          "height": 32
         }
       ],
       "program_or_validation_note": "Transportation is a proposed service, not a feature supplied by model geometry.",
@@ -229,22 +224,21 @@
           "id": "F2-I1",
           "name": "Independent learning pod A",
           "bounds": [
-            -73,
-            -49,
-            -29,
-            -5
+            -74.9987051009718,
+            -23.0,
+            -42.49934281973857,
+            29.0
           ],
-          "height": 32,
-          "front": "E"
+          "height": 32
         },
         {
           "id": "F2-S",
           "name": "Activity kit storage",
           "bounds": [
-            -75,
-            -75,
-            -49,
-            -55
+            -42,
+            -63,
+            -25,
+            -48
           ],
           "height": 26
         }
@@ -264,20 +258,19 @@
       "image_filename": "floor_1.png",
       "coverage_type": "spatial + program",
       "canonical_item_ids": [
-        "F1-P"
+        "F1-QD"
       ],
       "canonical_items": [
         {
-          "id": "F1-P",
-          "name": "Self-paced learning station",
+          "id": "F1-QD",
+          "name": "Quiet alcove desk",
           "bounds": [
-            -73,
-            -66,
-            -29,
-            -36
+            -74.9987051009718,
+            -10.0,
+            -31.762025969055237,
+            42.0
           ],
-          "height": 32,
-          "front": "N"
+          "height": 32
         }
       ],
       "program_or_validation_note": "Flexible timing, saved progress and at-home continuation require program provision.",
@@ -302,13 +295,12 @@
           "id": "F1-T",
           "name": "Tutor and feedback table",
           "bounds": [
-            29,
-            35,
-            73,
-            65
+            31.762025969055237,
+            -10.0,
+            74.9987051009718,
+            42.0
           ],
-          "height": 32,
-          "front": "S"
+          "height": 32
         }
       ],
       "program_or_validation_note": "A schedule illustrates planned availability; actual tutor staffing must be arranged.",
@@ -333,13 +325,12 @@
           "id": "F3-R",
           "name": "Robotics build and test bench",
           "bounds": [
-            29,
-            -22,
-            73,
-            22
+            38.90710948651918,
+            -16.0,
+            74.9987051009718,
+            36.0
           ],
-          "height": 34,
-          "front": "W"
+          "height": 34
         }
       ],
       "program_or_validation_note": "Daily sessions and materials must be delivered by the program.",
@@ -357,20 +348,19 @@
       "image_filename": "floor_2.png",
       "coverage_type": "spatial + image detail + program",
       "canonical_item_ids": [
-        "F2-E"
+        "F2-C"
       ],
       "canonical_items": [
         {
-          "id": "F2-E",
-          "name": "Everyday science bench",
+          "id": "F2-C",
+          "name": "Collaborative adjustable table",
           "bounds": [
-            29,
-            42,
-            73,
-            72
+            42.49934281973857,
+            -23.0,
+            74.9987051009718,
+            29.0
           ],
-          "height": 32,
-          "front": "S"
+          "height": 32
         }
       ],
       "program_or_validation_note": "Experiment content connects learning to daily life; props alone do not establish learning outcomes.",
@@ -396,22 +386,21 @@
           "id": "F3-W",
           "name": "Adjustable maker workbench",
           "bounds": [
-            -73,
-            -22,
-            -29,
-            22
+            -74.9987051009718,
+            -16.0,
+            -38.90710948651918,
+            36.0
           ],
-          "height": 34,
-          "front": "E"
+          "height": 34
         },
         {
           "id": "F3-F",
           "name": "Fabrication equipment counter",
           "bounds": [
-            -65,
+            -47,
             53,
-            65,
-            73
+            47,
+            65
           ],
           "height": 30
         }
@@ -438,13 +427,12 @@
           "id": "F3-R",
           "name": "Robotics build and test bench",
           "bounds": [
-            29,
-            -22,
-            73,
-            22
+            38.90710948651918,
+            -16.0,
+            74.9987051009718,
+            36.0
           ],
-          "height": 34,
-          "front": "W"
+          "height": 34
         }
       ],
       "program_or_validation_note": "Role rotation and equitable participation are program practices, not guaranteed by furniture.",
@@ -469,13 +457,12 @@
           "id": "F2-D",
           "name": "Visiting scientist demo bench",
           "bounds": [
-            -27,
-            44,
-            27,
-            74
+            -30.0,
+            43.13920490428028,
+            30.0,
+            74.99905590740737
           ],
-          "height": 34,
-          "front": "S"
+          "height": 34
         }
       ],
       "program_or_validation_note": "Professional participation and mentoring events must be scheduled and staffed.",
@@ -493,20 +480,19 @@
       "image_filename": "floor_1.png",
       "coverage_type": "program; image-only information",
       "canonical_item_ids": [
-        "F1-W"
+        "F1-T"
       ],
       "canonical_items": [
         {
-          "id": "F1-W",
-          "name": "Welcome and community counter",
+          "id": "F1-T",
+          "name": "Tutor and feedback table",
           "bounds": [
-            29,
-            -66,
-            73,
-            -36
+            31.762025969055237,
+            -10.0,
+            74.9987051009718,
+            42.0
           ],
-          "height": 32,
-          "front": "N"
+          "height": 32
         }
       ],
       "program_or_validation_note": "Actual outreach and partnerships are proposed operational actions.",
@@ -532,10 +518,10 @@
           "id": "F3-S1",
           "name": "Designated project storage",
           "bounds": [
-            -74,
-            -69,
-            -44,
-            -45
+            -47,
+            -53,
+            -25,
+            -34
           ],
           "height": 32
         },
@@ -543,10 +529,10 @@
           "id": "F3-S2",
           "name": "Materials and safety storage",
           "bounds": [
-            44,
-            -69,
-            74,
-            -45
+            25,
+            -53,
+            47,
+            -34
           ],
           "height": 32
         }
@@ -567,7 +553,6 @@
       "coverage_type": "spatial",
       "canonical_item_ids": [
         "F2-I1",
-        "F2-I2",
         "F2-C"
       ],
       "canonical_items": [
@@ -575,37 +560,23 @@
           "id": "F2-I1",
           "name": "Independent learning pod A",
           "bounds": [
-            -73,
-            -49,
-            -29,
-            -5
+            -74.9987051009718,
+            -23.0,
+            -42.49934281973857,
+            29.0
           ],
-          "height": 32,
-          "front": "E"
-        },
-        {
-          "id": "F2-I2",
-          "name": "Independent learning pod B",
-          "bounds": [
-            -73,
-            11,
-            -29,
-            55
-          ],
-          "height": 32,
-          "front": "E"
+          "height": 32
         },
         {
           "id": "F2-C",
           "name": "Collaborative adjustable table",
           "bounds": [
-            29,
-            -32,
-            73,
-            12
+            42.49934281973857,
+            -23.0,
+            74.9987051009718,
+            29.0
           ],
-          "height": 32,
-          "front": "W"
+          "height": 32
         }
       ],
       "program_or_validation_note": "Both learning modes must remain usable during sessions.",
@@ -631,10 +602,10 @@
           "id": "F1-Q",
           "name": "Quiet study alcove",
           "bounds": [
-            -76,
-            28,
-            -25,
-            75
+            -78.39980576514577,
+            -13.0,
+            -63.01690667249328,
+            45.0
           ],
           "height": 40
         },
@@ -642,13 +613,12 @@
           "id": "F1-QD",
           "name": "Quiet alcove desk",
           "bounds": [
-            -73,
-            43,
-            -29,
-            71
+            -74.9987051009718,
+            -10.0,
+            -31.762025969055237,
+            42.0
           ],
-          "height": 32,
-          "front": "S"
+          "height": 32
         }
       ],
       "program_or_validation_note": "The supervision policy and adjustable screen operation require implementation beyond the simplified print.",

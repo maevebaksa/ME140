@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'model'
 OUT.mkdir(parents=True,exist_ok=True)
 PARTS={}; POS={}; NOTES={}; QTY={}; COLOR={}
-FLOOR_TOPS=[80.,184.,288.]
+FLOOR_TOPS=[65.,169.,273.]
 
 def box(lo,hi):
     m=tm.creation.box(np.array(hi,dtype=float)-lo)
@@ -37,15 +37,25 @@ def rounded_outline(r,radius):
             a=math.radians(angle);points.append([cx+radius*math.cos(a),cy+radius*math.sin(a)])
     return points
 
+def teardrop_outline(r=84, samples=32):
+    # Broad north bulb and a smooth south neck, truncated for the lift doorway.
+    curves=[[(28,-84),(43,-70),(84,-43),(84,5)],[(84,5),(84,50),(49,84),(0,84)]]
+    right=[]
+    for control in curves:
+        p=np.array(control,dtype=float)
+        for t in np.linspace(0,1,samples,endpoint=False):
+            right.append(((1-t)**3*p[0]+3*(1-t)**2*t*p[1]+3*(1-t)*t*t*p[2]+t**3*p[3])*r/84)
+    right.append(np.array([0,r]))
+    return [p.tolist() for p in right]+[[-p[0],p[1]] for p in right[-2::-1]]
+
 def octagon(r,z,h,c=10):
-    # Retain the legacy function name so every matching ridge/groove uses the
-    # same softened profile. Corner radii are c+4 mm; straight room spans stay.
-    return polygon_prism(rounded_outline(r,c+4),z,h)
+    # Legacy API now uses the same teardrop profile for shell and mating joints.
+    return polygon_prism(teardrop_outline(r),z,h)
 def ring(r,ri,z,h):return D(cyl(r,h,(0,0,z+h/2)),cyl(ri,h+2,(0,0,z+h/2)))
 def wall_seating_groove():
     # Recessed receiver preserves the broad flat print-bed face. Only a 2.5 mm
     # channel must bridge when its 2.25 mm deep ceiling is printed.
-    return D(octagon(81.75,-.1,2.35,7.8),octagon(79.25,-1,4,7.2))
+    return D(octagon(81.9,-.1,2.35,7.8),octagon(79.1,-1,4,7.2))
 def put(name,m,p=(0,0,0),notes='',qty=1,color='#c9d9d5'):
     m.fix_normals();PARTS[name]=m;POS[name]=list(map(float,p));NOTES[name]=notes;QTY[name]=qty;COLOR[name]=color
 def hole(m,x,y,top,head=True):
@@ -77,7 +87,8 @@ for i in range(N):
     j=(i+1)%N;f.extend([[i,off+j,j],[i,off+i,off+j]])
     a=(L-1)*N+i;b=(L-1)*N+j;f.extend([[a,b,off+b],[a,off+b,off+a]])
 stump=tm.Trimesh(v,f);stump.fix_normals();stump_xy=[(-38,-38),(38,-38),(38,38),(-38,38)]
-stump=U(stump,*[cyl(1.9,5.1,(x,y,77.45)) for x,y in stump_xy])
+stump.apply_scale([1,1,.8])
+stump=U(stump,*[cyl(1.9,4.5,(x,y,62.15)) for x,y in stump_xy])
 put('01_hollow_bark_stump',stump,notes='Print upright. Gradually tapered hollow interior; four integral 3.8 mm alignment pegs seat in the lower floor. No separate stump pins.',color='#80583d')
 
 def floor_mesh(base=False):
@@ -88,38 +99,28 @@ def floor_mesh(base=False):
     if base:m=D(m,*[cyl(2.15,8,(x,y,2.5)) for x,y in stump_xy])
     else:m=D(m,wall_seating_groove())
     for x in [-46,46]:
-        m=D(m,box([x-4.25,-85,-3],[x+4.25,-73.75,2.5]))
+        m=D(m,box([x-4.25,-90,-3],[x+4.25,-53.75,2.5]))
         # Blind receiver for the integral tower-arm peg. A 0.75 mm top skin
         # remains, so no loose pin or open screw-like counterbore is required.
-        m=D(m,cyl(2.65,1.8,(x,-79,3.35)))
+        m=D(m,cyl(2.65,1.8,(x,-59,3.35)))
     return m
 
 def wall_mesh():
-    m=D(octagon(82,0,99,8),octagon(79,-1,101,7))
-    door=aperture(50,-1,88,8);door.apply_translation([0,-81,0]);cuts=[door]
-    # Six panoramic windows with short top bridges and 45-degree upper corners.
-    for x in [-40,40]:
-        q=aperture(38,27,69,11);q.apply_translation([x,81,0]);cuts.append(q)
-    for side in [-1,1]:
-        for y in [-40,40]:
-            q=aperture(38,27,69,11);q.apply_transform(tm.transformations.rotation_matrix(math.pi/2,[0,0,1]));q.apply_translation([side*81,y,0]);cuts.append(q)
+    m=D(octagon(82,0,99),octagon(79,-1,101))
+    door=aperture(50,-1,88,8,20);door.apply_translation([0,-81,0]);cuts=[door]
+    # Openings follow the curved wall rather than rectangular room planes.
+    pts=np.array(teardrop_outline(80.5,64))
+    for target in [(30,75),(-30,75),(78,28),(-78,28),(70,-25),(-70,-25)]:
+        i=np.argmin(np.linalg.norm(pts-np.array(target),axis=1));p=pts[i]
+        tangent=pts[(i+1)%len(pts)]-pts[(i-1)%len(pts)]
+        q=aperture(30,27,69,10,20)
+        q.apply_transform(tm.transformations.rotation_matrix(math.atan2(tangent[1],tangent[0]),[0,0,1]))
+        q.apply_translation([p[0],p[1],0]);cuts.append(q)
     m=D(m,*cuts)
-    # Thin facet bands and shallow angular panels give the shell a futuristic
-    # appearance without unsupported decorative cantilevers or interior changes.
-    for z in [5,92]:m=U(m,D(octagon(83,z,2,9),octagon(81,z-1,4,8)))
-    # Narrow integral ridge enters the next floor's underside groove. The wall's
-    # broad shoulder at z=99 carries weight; the ridge only registers position.
-    m=U(m,D(octagon(81.4,98.95,2.05,7.8),octagon(79.6,98,4,7.2)))
+    for z in [5,92]:m=U(m,D(octagon(83,z,2),octagon(81,z-1,4)))
+    m=U(m,D(octagon(81.4,98.95,2.05),octagon(79.6,98,4)))
     m=D(m,door)
-    for side in [-1,1]:
-        panel=aperture(28,12,78,7,1.2);panel.apply_translation([side*51,-81.8,0]);m=D(m,panel)
-    # Recessed spine panels between the window pairs on the other three walls.
-    for angle in [0,math.pi/2,-math.pi/2]:
-        panel=aperture(20,10,84,6,1.2);panel.apply_translation([0,81.8,0])
-        panel.apply_transform(tm.transformations.rotation_matrix(angle,[0,0,1]));m=D(m,panel)
-    # Two shallow top-edge reliefs clear the next floor's integral support arms.
-    # They are concealed by the floor above and retain identical wall modules.
-    for x in [-46,46]:m=D(m,box([x-4.25,-85,92],[x+4.25,-73,101]))
+    for x in [-46,46]:m=D(m,box([x-4.25,-90,82],[x+4.25,-53,101]))
     return m
 
 for i,z in enumerate(FLOOR_TOPS):
@@ -128,38 +129,47 @@ for i,z in enumerate(FLOOR_TOPS):
     put(f'{i+2:02d}_room_tray_{i+1}',tray,(0,0,z-5),'One fused floor-and-wall bento tray. Print flat underside on bed. Integral threshold; upper trays receive lower tray ridge in a shallow bottom groove. Blind sockets locate on tower-arm pegs. Lift vertically to detach. Local lintel supports may be needed; furnishings are replacement-tray geometry, not extra pieces.')
 
 def organic_canopy():
-    # A softly asymmetric leaf-like canopy: flat print underside, broad rounded
-    # perimeter and shallow domed upper surface. No downward curved overhangs.
-    raw=rounded_outline(86.5,24);outline=[]
-    for i,a in enumerate(raw):
-        b=raw[(i+1)%len(raw)];steps=max(1,int(np.linalg.norm(np.array(b)-a)/6))
-        for j in range(steps):
-            x,y=np.array(a)+(np.array(b)-a)*j/steps;t=math.atan2(y,x)
-            outline.append([x+.28*math.sin(3*t+.4),y+.28*math.cos(2*t+.7)])
-    n=len(outline);verts=[[0,0,0]]+[[x,y,0] for x,y in outline];faces=[]
+    # Whale-inspired triangulated curved shell. Flat underside remains printable;
+    # shallow engraved triangle seams are solid geometry, not separate panels.
+    outline=np.array(teardrop_outline(86.5,12));n=len(outline)
+    verts=[[0,0,0]]+[[x,y,0] for x,y in outline];faces=[];topfaces=[];rings=[]
     for i in range(n):faces.append([0,1+(i+1)%n,1+i])
-    rings=[]
-    for fraction in [1.,.7,.35]:
+    for fraction in [1.,.75,.5,.25]:
         ring=[]
         for x,y in outline:
-            t=math.atan2(y,x);ring.append(len(verts));verts.append([x*fraction,y*fraction,4.7+2.8*(1-fraction*fraction)+.18*math.sin(t+.5)*fraction*fraction])
+            ring.append(len(verts))
+            # Broader north dome blends down toward the narrow lift end.
+            h=4.5+29*(1-fraction*fraction)**.7
+            verts.append([x*fraction,24+(y-24)*fraction,h])
         rings.append(ring)
     for i in range(n):
         j=(i+1)%n;faces.extend([[1+i,1+j,rings[0][j]],[1+i,rings[0][j],rings[0][i]]])
     for outer,inner in zip(rings,rings[1:]):
         for i in range(n):
-            j=(i+1)%n;faces.extend([[outer[i],outer[j],inner[j]],[outer[i],inner[j],inner[i]]])
-    centre=len(verts);verts.append([0,0,7.5])
-    for i in range(n):faces.append([rings[-1][i],rings[-1][(i+1)%n],centre])
+            j=(i+1)%n;topfaces.extend([[outer[i],outer[j],inner[j]],[outer[i],inner[j],inner[i]]])
+    centre=len(verts);verts.append([0,24,33.5])
+    for i in range(n):topfaces.append([rings[-1][i],rings[-1][(i+1)%n],centre])
+    # Build recessed seams directly as a shared watertight surface. This avoids
+    # tiny coincident slivers caused by intersecting cylindrical seam cutters.
+    original=np.array(verts)
+    for idx in range(n+1,len(verts)):verts[idx][2]-=.55
+    for tri in topfaces:
+        centre=original[tri].mean(axis=0);inset=[]
+        for idx in tri:
+            inset.append(len(verts));verts.append((original[idx]*.82+centre*.18).tolist())
+        faces.append(inset)
+        for i in range(3):
+            j=(i+1)%3
+            faces.extend([[tri[i],tri[j],inset[j]],[tri[i],inset[j],inset[i]]])
     m=tm.Trimesh(verts,faces);m.fix_normals()
-    return D(m,wall_seating_groove(),*[box([x,-61,6.3],[x+.65,61,9]) for x in range(-56,60,8)])
+    return D(m,wall_seating_groove())
 roof=organic_canopy()
-put('05_solar_roof',roof,(0,0,387),'Organic rounded canopy with a shallow asymmetrical domed top and flat underside. Print flat underside on bed. Matching recessed groove accepts rounded tray ridge. No supports below the canopy; decorative solar grooves on top.',color='#284a62')
+put('05_solar_roof',roof,(0,0,372),'Whale-inspired teardrop dome with engraved triangular panel seams, flat underside and matching recessed registration groove. One removable piece; no individual panels.',color='#52778a')
 
 # Elevator tower: three U-shaped segments. Rails have outward stems; C-shaped
 # cab guides leave those stems unobstructed. Unlike closed guide sleeves, these
 # guides can pass every fixed support continuously over the full lift travel.
-TOWER_HEIGHTS=[130,104,156];RAIL_X=[-35,35];RAIL_Y=-135
+TOWER_HEIGHTS=[104,104,167];RAIL_X=[-35,35];RAIL_Y=-135
 TOWER_JOINT_XY=[(-45,-156),(45,-156)]
 def tower_segment(index):
     h=TOWER_HEIGHTS[index];zbase=sum(TOWER_HEIGHTS[:index])
@@ -181,11 +191,11 @@ def tower_segment(index):
             for side in [-1,1]:
                 lo,hi=(42,50) if side>0 else (-50,-42)
                 # Long 45-degree support arm reaches underneath the floor edge.
-                p=[[-130,t-39.5],[-88,t+2.5],[-130,t+2.5]]
+                p=[[-130,t-59.5],[-68,t+2.5],[-130,t+2.5]]
                 b=polygon_prism(p,lo,hi-lo)
                 b.apply_transform(np.array([[0,0,1,0],[1,0,0,0],[0,1,0,0],[0,0,0,1.]]));b.fix_normals()
                 # Integral 4.8 mm peg registers the tray on the support tongue.
-                b=U(b,cyl(2.4,1.6,(side*46,-93,t+3.2)))
+                b=U(b,cyl(2.4,1.6,(side*46,-73,t+3.2)))
                 m=U(m,b)
             m=D(m,cyl(1.7,110,(0,-135,t-1.45),'x'))
     if index==0:
@@ -203,7 +213,7 @@ for x in RAIL_X:
     car=U(car,g)
 # Low surrounding guards leave north exit and sufficient clear wheelchair floor.
 car=U(car,box([-30,-165,4],[30,-163,22]),box([-30,-165,4],[-28,-104,22]),box([28,-165,4],[30,-104,22]))
-put('09_elevator_car',car,(0,14,75),'Load onto tower from above before fitting top cap. C-shaped sleeves clear the outer rail stems; 0.5 mm running clearance per side. Manual lift only. North side opens onto each integral floor threshold.',color='#d7b36f')
+put('09_elevator_car',car,(0,14,60),'Load onto tower from above before fitting top cap. C-shaped sleeves clear the outer rail stems; 0.5 mm running clearance per side. Manual lift only. North side opens onto each integral floor threshold.',color='#d7b36f')
 # No bar crosses the car or the occupied route. This rear-and-side U cap is at
 # roof height, 102 mm above the top landing, instead of the old z=312 crossbar.
 cap=U(box([-49,-171,0],[49,-168,5]),box([-49,-171,0],[-41,-130,5]),box([41,-171,0],[49,-130,5]))
@@ -211,7 +221,7 @@ cap=U(box([-49,-171,0],[49,-168,5]),box([-49,-171,0],[-41,-130,5]),box([41,-171,
 # They leave a 63 mm open central span; no crossbar crosses the occupied volume.
 cap=U(cap,box([-42,-140.5,0],[-31.5,-129.5,5]),box([31.5,-140.5,0],[42,-129.5,5]))
 for x,y in TOWER_JOINT_XY:cap=D(cap,cyl(2.65,5.2,(x,y,2.5)))
-put('10_elevator_rear_cap',cap,(0,14,390),'Rear/side cap with two separated outboard guide keepers and a 63 mm open central span. No bar spans the passenger or floor-entry route. Seats over integral tower pegs. Remove to load car.',color='#697c80')
+put('10_elevator_rear_cap',cap,(0,14,375),'Rear/side cap with two separated outboard guide keepers and a 63 mm open central span. No bar spans the passenger or floor-entry route. Seats over integral tower pegs. Remove to load car.',color='#697c80')
 
 def bridge_mesh():
     m=U(box([-28,-104,0],[28,-84,5]),box([-28,-84,2.5],[28,-74,5]))
@@ -246,13 +256,14 @@ def export():
         'units':'mm','assembly_bounds_mm':scene.bounds.tolist(),'assembly_size_mm':dims.tolist(),
         'floor_tops_mm':FLOOR_TOPS,'tray_scene_names':['02_room_tray_1','03_room_tray_2','04_room_tray_3'],
         'floor_footprint_mm':168,'wall_inner_xy':[-79,79],'wall_outer_xy':[-82,82],
+        'inner_outline_xy':teardrop_outline(79),'outer_outline_xy':teardrop_outline(84),
         'wall_height_mm':99,'wall_total_height_with_ridge_mm':101,'fused_tray_height_mm':106,
-        'wall_ridge_height_mm':2,'receiving_groove_depth_mm':2.25,'receiving_groove_width_mm':2.5,
+        'wall_ridge_height_mm':2,'receiving_groove_depth_mm':2.25,'receiving_groove_profile_width_mm':2.8,
         'door':{'wall':'south','center_x':0,'width':50,'jamb_height':80,'top_height':88,'top_chamfer':8},
-        'windows':{'walls':['north','east','west'],'centers':[-40,40],'width':38,'sill':27,'top':69,'top_chamfer':11},
-        'roof_top_mm':394.5,'roof_style':'rounded asymmetrical shallow organic canopy, flat underside','room_corner_style':'rounded profiles with unchanged straight interior spans','tower_cap_underside_mm':390,'tower_cap_top_mm':395,
-        'tower_section_pitches_mm':TOWER_HEIGHTS,'tower_seams_mm':[130,234],
-        'elevator_stops_deck_bottom_mm':[0,75,179,283],
+        'windows':{'walls':['north','east','west'],'centers':[-40,40],'width':30,'sill':27,'top':69,'top_chamfer':10},
+        'roof_top_mm':float(roof.bounds[1,2]+372),'roof_style':'Bálna-inspired thick airfoil canopy with rounded north shoulder and long south taper, flat underside','room_corner_style':'continuous teardrop with broad north bulb and narrowed south lift entrance','tower_cap_underside_mm':375,'tower_cap_top_mm':380,
+        'tower_section_pitches_mm':TOWER_HEIGHTS,'tower_seams_mm':[104,208],
+        'elevator_stops_deck_bottom_mm':[0,60,164,268],
         'passenger_envelope_mm':[32,48,65],'passenger_plan_center_mm':[0,-120],
         'required_printed_pieces':11,'parts':report}
     (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8',newline='\n')

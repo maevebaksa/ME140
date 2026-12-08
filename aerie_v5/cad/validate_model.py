@@ -3,6 +3,7 @@ from pathlib import Path
 import json, warnings
 import numpy as np
 import trimesh as tm
+from shapely.geometry import Polygon
 
 ROOT=Path(__file__).resolve().parents[1];P=ROOT/'model'
 warnings.filterwarnings('ignore',category=RuntimeWarning,module='trimesh.triangles')
@@ -19,6 +20,11 @@ def passenger(bottom,y=-120,height=65):
 
 def main():
     data=json.loads((P/'manifest.json').read_text(encoding='utf-8'))
+    stops=data['elevator_stops_deck_bottom_mm'][1:];initial=stops[0];last=stops[-1]
+    profile=data['outer_outline_xy']
+    def outline(r):return Polygon([(x*r/84,y*r/84) for x,y in profile]).exterior
+    minimum_registration_gap=min(outline(81.4).distance(outline(81.9)),outline(79.1).distance(outline(79.6)))
+    assert minimum_registration_gap>.45,minimum_registration_gap
     scene=tm.load(P/'AERIE_V_assembled.glb',force='scene');meshes=dict(scene.geometry)
     failures=[];checks=[]
     def test(m,obstacles,test_name,context):
@@ -34,26 +40,26 @@ def main():
         test(a,dict(list(meshes.items())[i+1:]),'assembly',{'part':name})
     checks.append('All ten major assembled components checked pairwise for volumetric interference')
     cab=meshes.pop('09_elevator_car')
-    for bottom in range(284):
-        m=cab.copy();m.apply_translation([0,0,bottom-75])
+    for bottom in range(int(last)+1):
+        m=cab.copy();m.apply_translation([0,0,bottom-initial])
         test(m,meshes,'bare_cab_travel',{'bottom_mm':bottom})
         test(passenger(bottom),dict(meshes,car=m),'occupied_travel',{'bottom_mm':bottom})
-    checks.append('Bare cab AND32×48×65mm occupied envelope swept ground-to-floor3 at1mm intervals over the entire0–283mm deck-bottom travel')
+    checks.append('Bare cab AND32×48×65mm occupied envelope swept ground-to-floor3 at1mm intervals over the entire ground-to-top deck-bottom travel')
     for seam in data['tower_seams_mm']:
         for bottom in np.arange(seam-24,seam+1,.5):
-            m=cab.copy();m.apply_translation([0,0,bottom-75])
+            m=cab.copy();m.apply_translation([0,0,bottom-initial])
             test(m,meshes,'rail_seam_detail',{'bottom_mm':float(bottom),'seam_mm':seam})
             test(passenger(bottom),meshes,'occupied_seam_detail',{'bottom_mm':float(bottom),'seam_mm':seam})
     checks.append('Both rail seams additionally checked at0.5mm increments while guides straddle the joints')
-    for bottom in [75,179,283]:
-        m=cab.copy();m.apply_translation([0,0,bottom-75])
+    for bottom in stops:
+        m=cab.copy();m.apply_translation([0,0,bottom-initial])
         for y in np.arange(-120,10.001,2):
             test(passenger(bottom,float(y)),dict(meshes,car=m),'doorway_ingress',{'floor_top_mm':bottom+5,'center_y_mm':float(y)})
     checks.append('Occupied32×48×65mm envelope swept from parked cab through each threshold and south doorway into every room, every2mm along the entry route')
     # Probe additional available headroom at each doorway, rather than measuring
     # only the cap's elevation. 32mm envelope width fits within the flat arch top.
     door_headroom=[]
-    for bottom in [75,179,283]:
+    for bottom in stops:
         last_clear=0.;first_blocked=None
         for extra in np.arange(0,35.001,.25):
             probe=passenger(bottom,-81,65+float(extra))
@@ -70,17 +76,18 @@ def main():
         oldscene=tm.load(oldpath,force='scene');oldcap=oldscene.geometry['13_elevator_top_cap'];oldsource='Actual v4 assembled GLB cap mesh'
     oldpass=passenger(283);oldintersection=volume_overlap(oldpass,oldcap)
     assert oldintersection>0,'Legacy obstruction evidence unexpectedly missing'
-    cap=meshes['10_elevator_rear_cap'];newintersection=volume_overlap(oldpass,cap)
+    cap=meshes['10_elevator_rear_cap'];newintersection=volume_overlap(passenger(last),cap)
     assert newintersection<.02
-    occupied_top=288+65
+    occupied_top=last+5+65
+    cap_bottom=data['tower_cap_underside_mm'];cap_top=data['tower_cap_top_mm']
     cap_xy_overlap=np.minimum(cap.bounds[1,:2],[16,-96])-np.maximum(cap.bounds[0,:2],[-16,-144])
     # AABB overlaps can include the empty center of a U; explicitly intersect a
     # tall occupied footprint extrusion with the actual cap solids instead.
-    cap_plan_solid_overlap=volume_overlap(box([-16,-144,389],[16,-96,396]),cap)
+    cap_plan_solid_overlap=volume_overlap(box([-16,-144,cap_bottom-1],[16,-96,cap_top+1]),cap)
     stoprow=next(r for r in data['parts'] if r['part']=='11_elevator_stop_pin')
     stop=tm.load(P/'11_elevator_stop_pin.stl',force='mesh');stop.apply_translation(stoprow['stl_origin_in_design'])
-    for bottom in [75,179,283]:
-        m=stop.copy();m.apply_translation([0,-121,bottom-1.45]);c=cab.copy();c.apply_translation([0,0,bottom-75])
+    for bottom in stops:
+        m=stop.copy();m.apply_translation([0,-121,bottom-1.45]);c=cab.copy();c.apply_translation([0,0,bottom-initial])
         test(m,dict(meshes,car=c),'stop_pin',{'floor_top_mm':bottom+5})
     checks.append('The sole removable stop pin checked at all three floor stops; walking surfaces meet the integral thresholds flush')
     # Flat lower base on every upright tower section: no bracket dangling below
@@ -93,17 +100,18 @@ def main():
     if furnished_path.exists():
         furnished=dict(tm.load(furnished_path,force='scene').geometry)
         furnished.pop('09_elevator_car',None)
-        for bottom in [75,179,283]:
+        for bottom in stops:
             for y in np.arange(-120,10.001,2):
                 test(passenger(bottom,float(y)),furnished,'furnished_doorway_ingress',{'floor_top_mm':bottom+5,'center_y_mm':float(y)})
         furnished_tested=True;checks.append('Furnished assembly also checked for the full occupied doorway-entry sweep at allthreefloors')
     report={'checks':checks,'failures':failures,'physical_print_tested':False,'units':'mm',
+        'minimum_tray_registration_gap_mm':minimum_registration_gap,
         'overall_size_mm':data['assembly_size_mm'],'required_printed_pieces':11,'optional_fit_coupon':1,
-        'passenger_envelope_mm':[32,48,65],'occupied_travel_deck_bottom_mm':[0,283],
+        'passenger_envelope_mm':[32,48,65],'occupied_travel_deck_bottom_mm':[0,last],
         'occupied_plan_center_mm':[0,-120],'legacy_cap_audit':{'source':oldsource,'underside_mm':312,'top_floor_mm':288,'clearance_above_floor_mm':24,'occupied_height_mm':65,'actual_occupied_intersection_mm3':oldintersection,'result':'FAIL: oldcapfrontbar intersectsoccupiedenvelope even thoughbarecabclears'},
-        'v5_cap_audit':{'underside_mm':390,'top_mm':395,'top_floor_mm':288,'underside_elevation_above_top_floor_mm':102,'occupied_top_mm':occupied_top,'underside_elevation_margin_above_occupied_top_mm':390-occupied_top,'occupied_intersection_mm3':newintersection,'cap_solid_overlap_with_passenger_plan_extrusion_mm3':cap_plan_solid_overlap,'result':'PASS: cap moved to roof height and front crossbarremoved; no capsold spansoccupiedplan'},
+        'v5_cap_audit':{'underside_mm':cap_bottom,'top_mm':cap_top,'top_floor_mm':last+5,'underside_elevation_above_top_floor_mm':102,'occupied_top_mm':occupied_top,'underside_elevation_margin_above_occupied_top_mm':cap_bottom-occupied_top,'occupied_intersection_mm3':newintersection,'cap_solid_overlap_with_passenger_plan_extrusion_mm3':cap_plan_solid_overlap,'result':'PASS: cap moved to roof height and front crossbarremoved; no capsold spansoccupiedplan'},
         'doorway_headroom_probe':door_headroom,'furnished_occupied_entry_tested':furnished_tested,
-        'minimum_rail_running_clearance_per_side_mm':.5,'peg_diametral_clearance_mm':.5,'tray_registration_per_side_mm':.35,
+        'minimum_rail_running_clearance_per_side_mm':.5,'peg_diametral_clearance_mm':.5,'tray_registration_per_side_mm':minimum_registration_gap,
         'scope':'Geometric model checks for the stated hypothetical envelope, not real-building accessibility certification or a physical load test.'}
     (P/'validation.json').write_text(json.dumps(report,indent=2),encoding='utf-8',newline='\n')
     print(json.dumps(report,indent=2));assert not failures

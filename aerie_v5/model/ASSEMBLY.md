@@ -1,6 +1,6 @@
 # AERIE V — print and assemble
 
-The required set contains **11 pieces**, all printed once. The three room trays include their floors, walls and furniture. The overall assembly is **173.6 × 246.6 × 395 mm**; no STL axis exceeds **174 mm**. Import at 100% scale in millimetres.
+The required set contains **11 pieces**, all printed once. The three room trays include their floors, walls and furniture. The overall assembly is **173 × 246.5 × 405.3 mm**; no STL axis exceeds **174 mm**. Import at 100% scale in millimetres.
 
 ## Print list
 
@@ -22,12 +22,12 @@ Use a calibrated FDM printer; 0.2 mm layers and a 0.4 mm nozzle are reasonable s
 
 - **Room trays:** flat floor underside on the bed, open room upward. The 3 mm walls and integral T-frame feet rise from the floor. Use localized supports beneath tabletops, upper support beams and any lintels your printer cannot bridge reliably. Remove supports through the open top and windows before stacking. Combining walls with floors reduces assembly work, but makes support removal less convenient than separate shells.
 - **Stump:** broad root end on the bed, pegs upward. Its hollow interior tapers gradually toward the crown.
-- **Tower sections:** exported flat lower face on the bed, rails vertical. The section pitches are 130, 104 and 156 mm, keeping the angled support arms above the print bed. Pegs add 5 mm to each section's height. Deburr rail seams and keep support material out of the C-guide running surfaces. The back apertures have short bridges; inspect them in the slicer.
+- **Tower sections:** exported flat lower face on the bed, rails vertical. The section pitches are 104, 104 and 167 mm, keeping the angled support arms above the print bed. Pegs add 5 mm to each section's height. Deburr rail seams and keep support material out of the C-guide running surfaces. The back apertures have short bridges; inspect them in the slicer.
 - **Roof and cap:** flat underside on the bed. The roof has a recessed receiver rather than a projecting underside collar.
 - **Car:** deck underside on the bed, open top upward. C-guides remain vertical.
 - **Stop pin:** D-shaped flat shaft face on the bed, long axis horizontal, as exported. Do not print this thin shaft standing vertically.
 
-Nominal clearances: 0.5 mm diametral clearance for locating pegs, 0.5 mm per side at the lift guides, and 0.35 mm per side for the tray registration ridge. Print the optional coupon first. These are sliding locating fits, not force-fit snap hooks.
+Nominal clearances: 0.5 mm diametral clearance for locating pegs, 0.5 mm per side at the lift guides, and approximately 0.48 mm minimum per side for the tray registration ridge. Print the optional coupon first. These are sliding locating fits, not force-fit snap hooks.
 
 ## Stack the model
 
@@ -40,13 +40,13 @@ Nominal clearances: 0.5 mm diametral clearance for locating pegs, 0.5 mm per sid
 
 ## Operate and disassemble
 
-Hold the car, withdraw the stop pin, slide to the desired floor, then reinsert the pin through both rails. Walking surfaces are at 80, 184 and 288 mm. At ground level, the 5 mm car deck rests on the display surface; this miniature threshold is not a full-size accessible-entry design.
+Hold the car, withdraw the stop pin, slide to the desired floor, then reinsert the pin through both rails. Walking surfaces are at 65, 169 and 273 mm. At ground level, the 5 mm car deck rests on the display surface; this miniature threshold is not a full-size accessible-entry design.
 
 For disassembly, remove the cap and slide the car off the rails. Lift off the roof, then remove each room and matching tower section from the top down. Hold the lower stack while lifting. Gravity-seated joints intentionally come apart; carry the model by supporting the stump and tower base together, never by the roof or cap.
 
 ## What changed at the top landing
 
-The previous cap was only 24 mm above the top-floor surface and intersected the occupied test volume. The new cap is at 390–395 mm, with its underside 102 mm above that floor. The front crossbar is removed. The 32 × 48 × 65 mm occupied envelope passes the recorded lift travel and entry tests, including the furnished rooms. See `validation.json` for the measured scope and results.
+The previous cap was only 24 mm above the top-floor surface and intersected the occupied test volume. The new cap is at 375–380 mm, with its underside 102 mm above that floor. The front crossbar is removed. The 32 × 48 × 65 mm occupied envelope passes the recorded lift travel and entry tests, including the furnished rooms. See `validation.json` for the measured scope and results.
 
 The horizontal bands visible on the tower's outer rear face remain structural. They sit behind the car: the rear frame is at y = −157 to −154 mm, while the tested passenger footprint starts at y = −144 mm. They do not cross its travel volume. The removed obstruction was the old cap's transverse bar across the guides, not those rear frame bands.
 

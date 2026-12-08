@@ -1,0 +1,118 @@
+{
+  "all_checks_passed": true,
+  "method": "Full 32x48x65 occupied box: central arrival, sampled rotation, frontal approach with 2mm gap, and reversible exit along the same path. Knee insertion separately checked in furniture validation. No real-building accessibility certification.",
+  "desks": [
+    {
+      "id": "F1-QD",
+      "occupied_gauge_mm": [
+        32,
+        48,
+        65
+      ],
+      "poses_checked": 67,
+      "turn_degrees": 90,
+      "approach_center_xy": [
+        -5.762025969055237,
+        16.0
+      ],
+      "front_clearance_mm": 2,
+      "entry_and_reverse_exit_clear": true
+    },
+    {
+      "id": "F1-T",
+      "occupied_gauge_mm": [
+        32,
+        48,
+        65
+      ],
+      "poses_checked": 67,
+      "turn_degrees": -90,
+      "approach_center_xy": [
+        5.762025969055237,
+        16.0
+      ],
+      "front_clearance_mm": 2,
+      "entry_and_reverse_exit_clear": true
+    },
+    {
+      "id": "F2-I1",
+      "occupied_gauge_mm": [
+        32,
+        48,
+        65
+      ],
+      "poses_checked": 60,
+      "turn_degrees": 90,
+      "approach_center_xy": [
+        -16.499342819738573,
+        3.0
+      ],
+      "front_clearance_mm": 2,
+      "entry_and_reverse_exit_clear": true
+    },
+    {
+      "id": "F2-C",
+      "occupied_gauge_mm": [
+        32,
+        48,
+        65
+      ],
+      "poses_checked": 60,
+      "turn_degrees": -90,
+      "approach_center_xy": [
+        16.499342819738573,
+        3.0
+      ],
+      "front_clearance_mm": 2,
+      "entry_and_reverse_exit_clear": true
+    },
+    {
+      "id": "F2-D",
+      "occupied_gauge_mm": [
+        32,
+        48,
+        65
+      ],
+      "poses_checked": 68,
+      "turn_degrees": 0,
+      "approach_center_xy": [
+        0,
+        17.139204904280277
+      ],
+      "front_clearance_mm": 2,
+      "entry_and_reverse_exit_clear": true
+    },
+    {
+      "id": "F3-W",
+      "occupied_gauge_mm": [
+        32,
+        48,
+        65
+      ],
+      "poses_checked": 64,
+      "turn_degrees": 90,
+      "approach_center_xy": [
+        -12.907109486519182,
+        10.0
+      ],
+      "front_clearance_mm": 2,
+      "entry_and_reverse_exit_clear": true
+    },
+    {
+      "id": "F3-R",
+      "occupied_gauge_mm": [
+        32,
+        48,
+        65
+      ],
+      "poses_checked": 64,
+      "turn_degrees": -90,
+      "approach_center_xy": [
+        12.907109486519182,
+        10.0
+      ],
+      "front_clearance_mm": 2,
+      "entry_and_reverse_exit_clear": true
+    }
+  ]
+}
