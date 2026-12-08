@@ -1,0 +1,278 @@
+{
+  "model": "AERIE IV three-floor elevator treehouse",
+  "units": "mm",
+  "scale": "Import at 100% in millimetres",
+  "assembly_size_mm": [
+    168.0,
+    244.0,
+    393.0
+  ],
+  "maximum_required_part_axis_mm": 174.0,
+  "mandatory_stl_designs": 15,
+  "mandatory_printed_pieces": 20,
+  "mandatory_architectural_pieces": 13,
+  "mandatory_flush_pins": 6,
+  "mandatory_elevator_stop_pins": 1,
+  "default_floor_set": "furnished",
+  "important": "Print every file in required once EXCEPT 19_flush_joint_pin_PRINT_6.stl, which must be printed SIX times. Blank floors replace furnished floors one for one; they are not extra parts. Coupon is optional.",
+  "required": [
+    {
+      "archive_path": "required/01_hollow_bark_stump.stl",
+      "quantity": 1,
+      "source_path": "model\\01_hollow_bark_stump.stl",
+      "dimensions_mm": [
+        161.7061,
+        161.4145,
+        80.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "63acfa894d2c52281136f341db16f65c4fba5a2bf9369dc8bfdd0df339e7aaee"
+    },
+    {
+      "archive_path": "required/03_wall_1.stl",
+      "quantity": 1,
+      "source_path": "model\\03_wall_1.stl",
+      "dimensions_mm": [
+        166.0,
+        166.0,
+        101.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "9ec2a2476cedb901fdeb0a1a425dd5590a740e1000c3fc0388be0de874a32520"
+    },
+    {
+      "archive_path": "required/05_wall_2.stl",
+      "quantity": 1,
+      "source_path": "model\\05_wall_2.stl",
+      "dimensions_mm": [
+        166.0,
+        166.0,
+        101.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "9ec2a2476cedb901fdeb0a1a425dd5590a740e1000c3fc0388be0de874a32520"
+    },
+    {
+      "archive_path": "required/07_wall_3.stl",
+      "quantity": 1,
+      "source_path": "model\\07_wall_3.stl",
+      "dimensions_mm": [
+        166.0,
+        166.0,
+        101.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "9ec2a2476cedb901fdeb0a1a425dd5590a740e1000c3fc0388be0de874a32520"
+    },
+    {
+      "archive_path": "required/08_solar_roof.stl",
+      "quantity": 1,
+      "source_path": "model\\08_solar_roof.stl",
+      "dimensions_mm": [
+        168.0,
+        168.0,
+        6.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "d7f91e628100172f78d8e43454a718604da74ff945d8c1b647f94be2557b02c9"
+    },
+    {
+      "archive_path": "required/09_elevator_tower_1.stl",
+      "quantity": 1,
+      "source_path": "model\\09_elevator_tower_1.stl",
+      "dimensions_mm": [
+        100.0,
+        86.0,
+        109.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "d33a157908dac58b6e327df6cbc07316d5c9638c08dd1c8a58575a2d5e6fe636"
+    },
+    {
+      "archive_path": "required/10_elevator_tower_2.stl",
+      "quantity": 1,
+      "source_path": "model\\10_elevator_tower_2.stl",
+      "dimensions_mm": [
+        100.0,
+        83.0,
+        109.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "424437a7cf7122ca082094fd80edd36739f7e23248aa0dceefbe7de9650389af"
+    },
+    {
+      "archive_path": "required/11_elevator_tower_3.stl",
+      "quantity": 1,
+      "source_path": "model\\11_elevator_tower_3.stl",
+      "dimensions_mm": [
+        100.0,
+        83.0,
+        109.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "424437a7cf7122ca082094fd80edd36739f7e23248aa0dceefbe7de9650389af"
+    },
+    {
+      "archive_path": "required/12_elevator_car.stl",
+      "quantity": 1,
+      "source_path": "model\\12_elevator_car.stl",
+      "dimensions_mm": [
+        81.0,
+        61.0,
+        24.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "2598b360eae7831c198c90aeee05fa3f615bd2eecde451b70f0ad488cd8193a7"
+    },
+    {
+      "archive_path": "required/13_elevator_top_cap.stl",
+      "quantity": 1,
+      "source_path": "model\\13_elevator_top_cap.stl",
+      "dimensions_mm": [
+        98.0,
+        41.0,
+        5.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "d8abbcb7662ab9bd36c0734ebb60210288f8b0b5a340cfb92ed3fc0d8d8203f4"
+    },
+    {
+      "archive_path": "required/19_flush_joint_pin_PRINT_6.stl",
+      "quantity": 6,
+      "source_path": "model\\19_flush_joint_pin_PRINT_6.stl",
+      "dimensions_mm": [
+        6.0,
+        6.0,
+        5.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "3198abecb016ebb7b505990346322b77f754c1fcfc8a6c8c8f95a49eebfeb874"
+    },
+    {
+      "archive_path": "required/20_elevator_stop_pin.stl",
+      "quantity": 1,
+      "source_path": "model\\20_elevator_stop_pin.stl",
+      "dimensions_mm": [
+        104.0,
+        10.0,
+        5.2
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "25c93d74c844821081d0780e91c2e92348aacac0a0b5bded62503a779b03ee39"
+    },
+    {
+      "archive_path": "required/F1_furnished_floor.stl",
+      "quantity": 1,
+      "replaces_blank_floor": "02_floor_1",
+      "source_path": "model\\furnished\\F1_furnished_floor.stl",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        45.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "d0f8c6fd9c83ef8f755f34ef44d2e59230ed470871951e0cf22e2afa641253b3"
+    },
+    {
+      "archive_path": "required/F2_furnished_floor.stl",
+      "quantity": 1,
+      "replaces_blank_floor": "04_floor_2",
+      "source_path": "model\\furnished\\F2_furnished_floor.stl",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        37.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "3d3736860b6adb12c28d8f833f10af74257460673e86be562dfa49895de74882"
+    },
+    {
+      "archive_path": "required/F3_furnished_floor.stl",
+      "quantity": 1,
+      "replaces_blank_floor": "06_floor_3",
+      "source_path": "model\\furnished\\F3_furnished_floor.stl",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        37.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "01a7f21849f56838c2094474f88820541114a62210ce066f5c8df2573b1face6"
+    }
+  ],
+  "alternatives": [
+    {
+      "archive_path": "alternatives/blank_floors/02_floor_1.stl",
+      "quantity_if_selected": 1,
+      "replaces_furnished_floor": "F1_furnished_floor.stl",
+      "count_note": "Substitute one for one; never add to the required set.",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        7.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "cb72ce77edbe637874a472f539fde16da0c28e4383b984fb9b34b7fc64e1db47"
+    },
+    {
+      "archive_path": "alternatives/blank_floors/04_floor_2.stl",
+      "quantity_if_selected": 1,
+      "replaces_furnished_floor": "F2_furnished_floor.stl",
+      "count_note": "Substitute one for one; never add to the required set.",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        7.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "ee9d6524aef14a3269b601a78184d5d5e52eb1038517a8c3253412d6515a90fc"
+    },
+    {
+      "archive_path": "alternatives/blank_floors/06_floor_3.stl",
+      "quantity_if_selected": 1,
+      "replaces_furnished_floor": "F3_furnished_floor.stl",
+      "count_note": "Substitute one for one; never add to the required set.",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        7.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "ee9d6524aef14a3269b601a78184d5d5e52eb1038517a8c3253412d6515a90fc"
+    }
+  ],
+  "optional": [
+    {
+      "archive_path": "optional/21_fit_coupon.stl",
+      "quantity_if_selected": 1,
+      "count_note": "Optional, not included in the twenty-piece count.",
+      "dimensions_mm": [
+        28.0,
+        18.0,
+        6.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "sha256": "3c62d61201d8955b80197ecb276f5bcc3b8df100415b376cbab96326ba331ad5"
+    }
+  ],
+  "physical_print_tested": false
+}

@@ -1,0 +1,204 @@
+"""AERIE IV: three removable rooms, a three-stop manual elevator, no ramps.
+
+All construction coordinates and exported STL units are millimetres. This file
+contains no generated imagery; geometry is the authority for reference renders.
+"""
+from pathlib import Path
+import json, math
+import numpy as np
+import trimesh as tm
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'model'
+OUT.mkdir(parents=True,exist_ok=True)
+PARTS={}; POS={}; NOTES={}; QTY={}; COLOR={}
+FLOOR_TOPS=[80.,184.,288.]
+
+def box(lo,hi):
+    m=tm.creation.box(np.array(hi,dtype=float)-lo)
+    m.apply_translation((np.array(hi,dtype=float)+lo)/2);return m
+def cyl(r,h,p=(0,0,0),axis='z',n=48):
+    m=tm.creation.cylinder(r,h,sections=n)
+    if axis=='x':m.apply_transform(tm.transformations.rotation_matrix(math.pi/2,[0,1,0]))
+    if axis=='y':m.apply_transform(tm.transformations.rotation_matrix(math.pi/2,[1,0,0]))
+    m.apply_translation(p);return m
+def U(*m):return tm.boolean.union(list(m),engine='manifold') if len(m)>1 else m[0].copy()
+def D(a,*m):return tm.boolean.difference([a,*m],engine='manifold')
+def polygon_prism(points,z,h):
+    n=len(points);v=[[x,y,Z] for Z in [z,z+h] for x,y in points];f=[]
+    for i in range(1,n-1):f.extend([[0,i+1,i],[n,n+i,n+i+1]])
+    for i in range(n):
+        j=(i+1)%n;f.extend([[i,j,n+j],[i,n+j,n+i]])
+    m=tm.Trimesh(v,f);m.fix_normals();return m
+def octagon(r,z,h,c=10):
+    return polygon_prism([[-r+c,-r],[r-c,-r],[r,-r+c],[r,r-c],[r-c,r],[-r+c,r],[-r,r-c],[-r,-r+c]],z,h)
+def ring(r,ri,z,h):return D(cyl(r,h,(0,0,z+h/2)),cyl(ri,h+2,(0,0,z+h/2)))
+def wall_seating_groove():
+    # Recessed receiver preserves the broad flat print-bed face. Only a 2.5 mm
+    # channel must bridge when its 2.25 mm deep ceiling is printed.
+    return D(octagon(81.75,-.1,2.35,7.8),octagon(79.25,-1,4,7.2))
+def put(name,m,p=(0,0,0),notes='',qty=1,color='#c9d9d5'):
+    m.fix_normals();PARTS[name]=m;POS[name]=list(map(float,p));NOTES[name]=notes;QTY[name]=qty;COLOR[name]=color
+def hole(m,x,y,top,head=True):
+    m=D(m,cyl(2.15,9,(x,y,top-3)))
+    if head:m=D(m,cyl(3.25,1.65,(x,y,top-.75)))
+    return m
+def aperture(width,low,high,chamfer,depth=12):
+    # Profile is built in XY then mapped to vertical XZ; bridge top width is reduced.
+    p=[[-width/2,low],[width/2,low],[width/2,high-chamfer],[width/2-chamfer,high],[-width/2+chamfer,high],[-width/2,high-chamfer]]
+    m=polygon_prism(p,-depth/2,depth)
+    m.apply_transform(np.array([[1,0,0,0],[0,0,1,0],[0,1,0,0],[0,0,0,1.]]));m.fix_normals();return m
+
+# Single hollow flared stump. The inside taper supports the broad crown without
+# an abrupt internal ceiling, keeping the stump printable upright without infill.
+N=160; levels=[0,5,15,30,50,65,75];v=[]
+for inner in [False,True]:
+    for z in levels:
+        for i in range(N):
+            a=2*math.pi*i/N
+            r=57-12*(z/75)**1.6 if inner else 61+18*(1-z/75)**3+3*(1-z/75)*max(0,math.cos(7*a+.4))**5+1.1*math.sin(29*a+.03*z)+.5*math.sin(47*a-.03*z)
+            if not inner and z==75:r=61
+            v.append([r*math.cos(a),r*math.sin(a),z])
+f=[];L=len(levels);off=L*N
+for k in range(L-1):
+    for i in range(N):
+        j=(i+1)%N;a=k*N+i;b=k*N+j;c=(k+1)*N+j;d=(k+1)*N+i
+        f.extend([[a,b,c],[a,c,d],[off+a,off+c,off+b],[off+a,off+d,off+c]])
+for i in range(N):
+    j=(i+1)%N;f.extend([[i,off+j,j],[i,off+i,off+j]])
+    a=(L-1)*N+i;b=(L-1)*N+j;f.extend([[a,b,off+b],[a,off+b,off+a]])
+stump=tm.Trimesh(v,f);stump.fix_normals();stump_xy=[(-38,-38),(38,-38),(38,38),(-38,38)]
+stump=U(stump,*[cyl(1.9,5.1,(x,y,77.45)) for x,y in stump_xy])
+put('01_hollow_bark_stump',stump,notes='Print upright. Gradually tapered hollow interior; four integral 3.8 mm alignment pegs seat in the lower floor. No separate stump pins.',color='#80583d')
+
+def floor_mesh(base=False):
+    m=octagon(84,0,5)
+    # Short elevator threshold is integral: the complete floor is 168 x 174 mm.
+    m=U(m,box([-28,-90,0],[28,-74,5]))
+    lip=D(octagon(78.65,5,2.0,7),octagon(76,4,4,7))
+    lip=D(lip,box([-25.5,-85,4],[25.5,-73,8]));m=U(m,lip)
+    if base:m=D(m,*[cyl(2.15,8,(x,y,2.5)) for x,y in stump_xy])
+    else:m=D(m,wall_seating_groove())
+    for x in [-46,46]:
+        m=D(m,box([x-4.25,-85,-3],[x+4.25,-73.75,2.5]))
+        m=D(m,box([x-3.5,-84,5],[x+3.5,-74,8]))
+        m=hole(m,x,-79,5)
+    return m
+
+def wall_mesh():
+    m=D(octagon(82,0,99,8),octagon(79,-1,101,7))
+    door=aperture(50,-1,88,8);door.apply_translation([0,-81,0]);cuts=[door]
+    # Six panoramic windows with short top bridges and 45-degree upper corners.
+    for x in [-40,40]:
+        q=aperture(38,27,69,11);q.apply_translation([x,81,0]);cuts.append(q)
+    for side in [-1,1]:
+        for y in [-40,40]:
+            q=aperture(38,27,69,11);q.apply_transform(tm.transformations.rotation_matrix(math.pi/2,[0,0,1]));q.apply_translation([side*81,y,0]);cuts.append(q)
+    m=D(m,*cuts)
+    # Cornices are only 1 mm projections, well below a full layer-width slope.
+    for z in [5,92]:m=U(m,D(octagon(83,z,2,9),octagon(81,z-1,4,8)))
+    # Narrow integral ridge enters the next floor's underside groove. The wall's
+    # broad shoulder at z=99 carries weight; the ridge only registers position.
+    m=U(m,D(octagon(81.4,98.95,2.05,7.8),octagon(79.6,98,4,7.2)))
+    m=D(m,door)
+    # Two shallow top-edge reliefs clear the next floor's integral support arms.
+    # They are concealed by the floor above and retain identical wall modules.
+    for x in [-46,46]:m=D(m,box([x-4.25,-85,92],[x+4.25,-73,101]))
+    return m
+
+for i,z in enumerate(FLOOR_TOPS):
+    put(f'{2+i*2:02d}_floor_{i+1}',floor_mesh(i==0),(0,0,z-5),'Print flat underside on bed. Integral threshold and upper registration lip; floors 2/3 have a shallow underside receiving groove, no downward collar. Two flush pins join tower arms. Remove wall to access pin heads. Furnished alternative replaces this floor.')
+    put(f'{3+i*2:02d}_wall_{i+1}',wall_mesh(),(0,0,z),'Identical 3 mm wall ring: 99 mm wall shoulder plus 2 mm integral top ridge into next floor/roof groove. Print upright; window bridges16 mm, doorway34 mm. Use localized lintel supports only if bridging is unreliable.')
+
+roof=D(U(octagon(84,0,4),octagon(69,4,2,9)),wall_seating_groove())
+roof=D(roof,*[box([x,-59,5],[x+.7,59,7]) for x in range(-56,60,8)])
+put('08_solar_roof',roof,(0,0,387),'Separate lift-off roof. Print flat underside on bed. Shallow underside groove accepts wall ridge; no protruding bottom collar or broad supported ceiling. Thin top panel grooves are decorative.',color='#284a62')
+
+# Elevator tower: three U-shaped segments. Rails have outward stems; C-shaped
+# cab guides leave those stems unobstructed. Unlike closed guide sleeves, these
+# guides can pass every fixed support continuously over the full lift travel.
+TOWER_HEIGHTS=[104,104,104];RAIL_X=[-35,35];RAIL_Y=-135
+TOWER_JOINT_XY=[(-45,-156),(45,-156)]
+def tower_segment(index):
+    h=104;zbase=index*104
+    m=U(box([-49,-171,0],[-41,-130,h]),box([41,-171,0],[49,-130,h]),box([-49,-171,0],[49,-168,h]))
+    # Back windows reduce material while leaving all sides one connected solid.
+    q=aperture(70,12,92,25,8);q.apply_translation([0,-170,0]);m=D(m,q)
+    for x in RAIL_X:
+        m=U(m,box([x-3,-138,0],[x+3,-132,h]))
+        lo,hi=(38,42) if x>0 else (-42,-38)
+        m=U(m,box([lo,-136,0],[hi,-134,h]))
+    # Integral segment registration pegs are outside the moving car's swept volume.
+    for x,y in TOWER_JOINT_XY:
+        if index>0:m=D(m,cyl(2.65,5.2,(x,y,2.5)))
+        m=U(m,cyl(2.4,5.1,(x,y,h+2.45)))
+    for top in FLOOR_TOPS:
+        bottom=top-5
+        if zbase<=bottom<zbase+h:
+            t=bottom-zbase
+            for side in [-1,1]:
+                lo,hi=(42,50) if side>0 else (-50,-42)
+                # Long 45-degree support arm reaches underneath the floor edge.
+                p=[[-130,t-39.5],[-88,t+2.5],[-130,t+2.5]]
+                b=polygon_prism(p,lo,hi-lo)
+                b.apply_transform(np.array([[0,0,1,0],[1,0,0,0],[0,1,0,0],[0,0,0,1.]]));b.fix_normals()
+                b=D(b,cyl(2.15,16,(side*46,-93,t-4)))
+                m=U(m,b)
+            m=D(m,cyl(1.7,110,(0,-135,t-1.45),'x'))
+    if index==0:
+        # U-shaped base does not obstruct the ground-level cab footprint.
+        m=U(m,box([-50,-174,0],[50,-168,5]),box([-50,-174,0],[-41,-95,5]),box([41,-174,0],[50,-95,5]))
+    return m
+
+for i in range(3):put(f'{9+i:02d}_elevator_tower_{i+1}',tower_segment(i),(0,14,i*104),'Print upright. Two integral 4.8 mm pegs register each horizontal seam. 45-degree arms support floors with two pins per floor. Deburr rails. C guides pass fixed outward stems.',color='#697c80')
+
+car=box([-30,-165,0],[30,-104,5])
+for x in RAIL_X:
+    g=D(box([x-5.5,-140.5,0],[x+5.5,-129.5,24]),box([x-3.5,-138.5,-1],[x+3.5,-131.5,25]))
+    if x>0:g=D(g,box([x+3.45,-137,-1],[x+6,-133,25]))
+    else:g=D(g,box([x-6,-137,-1],[x-3.45,-133,25]))
+    car=U(car,g)
+# Low surrounding guards leave north exit and sufficient clear wheelchair floor.
+car=U(car,box([-30,-165,4],[30,-163,22]),box([-30,-165,4],[-28,-104,22]),box([28,-165,4],[30,-104,22]))
+put('12_elevator_car',car,(0,14,75),'Load onto tower from above before fitting top cap. C-shaped sleeves clear the outer rail stems; 0.5 mm running clearance per side. Manual lift only. North side opens onto each integral floor threshold.',color='#d7b36f')
+cap=U(box([-49,-171,0],[49,-168,5]),box([-49,-171,0],[-41,-130,5]),box([41,-171,0],[49,-130,5]),box([-41,-138,0],[41,-132,5]))
+for x,y in TOWER_JOINT_XY:cap=D(cap,cyl(2.65,5.2,(x,y,2.5)))
+put('13_elevator_top_cap',cap,(0,14,312),'Removable stop cap seats over two integral tower pegs. Remove cap to take out car.',color='#697c80')
+
+def bridge_mesh():
+    m=U(box([-28,-104,0],[28,-84,5]),box([-28,-84,2.5],[28,-74,5]))
+    for x in [-16,16]:m=hole(m,x,-79,5)
+    # Side arms lie outside guide sleeves; the connecting crossbar is north of the cab.
+    m=U(m,box([-50,-94,-5],[50,-86,0]))
+    for side in [-1,1]:
+        lo,hi=(42,50) if side>0 else (-50,-42)
+        arm=box([lo,-130,-5],[hi,-90,0])
+        arm=D(arm,box([lo-.25,-130.25,-6],[hi+.25,-120.75,-2.5]))
+        arm=hole(arm,side*46,-125.5,0);m=U(m,arm)
+    return m
+joint=U(cyl(1.9,4,(0,0,2)),cyl(3,1.5,(0,0,4.25)))
+put('19_flush_joint_pin_PRINT_6',joint,notes='Six 3.8 mm shaft / 6 mm head pins, 5 mm total length. Two per floor. Remove wall, then push pin upward from underside with a blunt tool.',qty=6,color='#d7b36f')
+stop=U(D(cyl(1.45,100,(0,0,0),'x'),box([-60,-5,-5],[60,5,-1.2])),box([-54,-5,-1.2],[-49,5,4]))
+put('20_elevator_stop_pin',stop,notes='Print flat with D-shaped shaft flat on bed. Long horizontal pin supports cab at any of three floors. Grip permits removal while holding the cab.',color='#d7b36f')
+coupon=D(box([0,0,0],[28,18,6]),cyl(2.15,8,(6,6,3)),cyl(2.65,8,(16,6,3)),box([22,3,-1],[29,10,7]))
+coupon=D(coupon,cyl(3.25,1.65,(6,6,5.25)))
+put('21_fit_coupon',coupon,notes='Optional: verify both dowel diameters, recessed pin head and 7 mm guide clearance before full prints.',color='#697c80')
+
+def export():
+    report=[];scene=tm.Scene()
+    for name,m in PARTS.items():
+        m.fix_normals();n=len(m.split(only_watertight=False))
+        assert m.is_watertight and m.volume>0 and n==1,(name,'mesh',n)
+        assert max(m.extents)<175,(name,m.extents)
+        origin=m.bounds[0].copy();q=m.copy();q.apply_translation(-origin);q.export(OUT/(name+'.stl'))
+        report.append({'part':name,'dimensions_mm':m.extents.tolist(),'stl_origin_in_design':origin.tolist(),'assembly_translation':POS[name],'quantity':QTY[name],'watertight':True,'connected_components':n,'notes':NOTES[name]})
+        if not name.startswith(('17_','18_','19_','20_','21_')):
+            a=m.copy();a.apply_translation(POS[name]);a.visual.face_colors=tm.visual.color.hex_to_rgba(COLOR[name]);scene.add_geometry(a,geom_name=name,node_name=name)
+    dims=scene.bounds[1]-scene.bounds[0];assert max(dims)<=406.4,dims
+    scene.export(OUT/'AERIE_IV_assembled.glb')
+    manifest={'units':'mm','assembly_bounds_mm':scene.bounds.tolist(),'assembly_size_mm':dims.tolist(),'floor_tops_mm':FLOOR_TOPS,'floor_scene_names':['02_floor_1','04_floor_2','06_floor_3'],'floor_footprint_mm':168,'wall_inner_xy':[-79,79],'wall_outer_xy':[-82,82],'wall_height_mm':99,'wall_total_height_with_ridge_mm':101,'wall_ridge_height_mm':2,'receiving_groove_depth_mm':2.25,'receiving_groove_width_mm':2.5,'door':{'wall':'south','center_x':0,'width':50,'jamb_height':80,'top_height':88,'top_chamfer':8},'windows':{'walls':['north','east','west'],'centers':[-40,40],'width':38,'sill':27,'top':69,'top_chamfer':11},'roof_top_mm':393,'elevator_stops_deck_bottom_mm':[0,75,179,283],'parts':report}
+    (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2))
+    print(json.dumps({'assembly_mm':dims.tolist(),'stl_designs':len(report),'main_parts':13,'total_prints_with_pins':sum(QTY.values())-1,'optional_fit_coupon':1,'max_part_axis_mm':max(max(x['dimensions_mm']) for x in report)},indent=2))
+    return scene,manifest
+
+if __name__=='__main__':export()

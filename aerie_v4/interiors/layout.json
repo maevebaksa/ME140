@@ -1,0 +1,33 @@
+{
+  "version": "AERIE-04",
+  "units": "model millimetres",
+  "scale": "1:24 interpretive display model",
+  "orientation": "North is +Y and always the top of overhead images; elevator is south, centered at bottom. East is +X/right.",
+  "room": {"floor_bounds": [-84,-84,84,84], "inner_bounds": [-79,-79,79,79], "wall_outer_bounds": [-82,-82,82,82], "chamfer":10, "wall_height":99, "door": {"side":"south","center":0,"width":50,"height":88}, "windows": {"sides":["north","east","west"],"centers":[-40,40],"width":38,"sill":27,"top":69}, "clear_central_route": [-22,-79,22,40]},
+  "palette": {"walls":"warm off-white with sage structural ribs", "floor":"warm gray non-slip linoleum", "tables":"pale oak tops, charcoal adjustable bases", "route":"two yellow edge lines; keep the central route empty", "acoustic":"muted teal felt acoustic panels", "roof":"dark blue solar canopy", "stump":"natural rough brown bark"},
+  "floors": [
+    {"id":1,"name":"Welcome + independent study","walking_z":80,"items":[
+      {"id":"F1-Q","name":"Quiet study alcove","kind":"alcove","bounds":[-74,28,-28,74],"height":40,"requirements":["R05","R18"],"description":"NW corner; muted teal acoustic lining, dimmable task light, low supervision-friendly privacy partition on east edge, open south side"},
+      {"id":"F1-QD","name":"Quiet alcove desk","kind":"table","bounds":[-70,50,-38,67],"height":30,"requirements":["R05","R18"]},
+      {"id":"F1-T","name":"Tutor and feedback table","kind":"table","bounds":[30,36,70,60],"height":30,"requirements":["R03","R09"],"description":"NE; oak accessible table, educator feedback tablet and skill progress journal; no people"},
+      {"id":"F1-H","name":"STEM history exhibit","kind":"cabinet","bounds":[-75,-10,-65,18],"height":40,"requirements":["R01"],"description":"West wall center; vertical touch exhibit about scientists of different races, cultures, genders; portraits are wall graphics only"},
+      {"id":"F1-P","name":"Self-paced learning station","kind":"table","bounds":[-70,-64,-34,-44],"height":30,"requirements":["R08"],"description":"SW; tablet with Pause, Replay, Continue at Home and take-home activity card"},
+      {"id":"F1-W","name":"Welcome and community counter","kind":"table","bounds":[36,-64,72,-42],"height":30,"requirements":["R06","R15"],"description":"SE; wall information for community shuttle, school transport, public-school and library outreach, welcoming all community students"}
+    ]},
+    {"id":2,"name":"Collaborative learning lab","walking_z":184,"items":[
+      {"id":"F2-I1","name":"Independent learning pod A","kind":"table","bounds":[-73,-22,-42,0],"height":30,"requirements":["R07","R17"],"description":"West center; oak desk, adjustable task light, shared three-level activity menu: Explore, Build, Extend"},
+      {"id":"F2-I2","name":"Independent learning pod B","kind":"table","bounds":[-73,13,-42,35],"height":30,"requirements":["R08","R17"],"description":"West center-north; second matching individual desk, pausable instructions"},
+      {"id":"F2-C","name":"Collaborative adjustable table","kind":"table","bounds":[28,-30,73,9],"height":31,"requirements":["R02","R13","R17"],"description":"East center; adjustable oak table, open knee space, inclusive project cards, rotating roles: Plan, Build, Test, Document"},
+      {"id":"F2-D","name":"Visiting scientist demo bench","kind":"table","bounds":[-30,53,28,73],"height":32,"requirements":["R14"],"description":"North center; shared demonstration bench, wall screen with visiting scientist sign-up program"},
+      {"id":"F2-E","name":"Everyday science bench","kind":"table","bounds":[40,42,73,70],"height":30,"requirements":["R11"],"description":"NE; small food-chemistry experiment tray and compact edible-garden seedlings, no cooking flame"},
+      {"id":"F2-S","name":"Activity kit storage","kind":"cabinet","bounds":[-73,-69,-45,-46],"height":26,"requirements":["R07","R16"],"description":"SW; labeled Explore, Build, Extend kits and clear closed storage"}
+    ]},
+    {"id":3,"name":"Makerspace + workshop","walking_z":288,"items":[
+      {"id":"F3-W","name":"Adjustable maker workbench","kind":"table","bounds":[-74,-20,-30,24],"height":31,"requirements":["R04","R12"],"description":"West center; adjustable oak workbench with open knee access, blank prototype and hand tools stored flush on wall"},
+      {"id":"F3-R","name":"Robotics build and test bench","kind":"table","bounds":[30,-20,74,24],"height":31,"requirements":["R10","R13"],"description":"East center; robotics test mat and small wheeled prototype, activity schedule on east wall"},
+      {"id":"F3-F","name":"Fabrication equipment counter","kind":"cabinet","bounds":[-65,53,65,73],"height":30,"requirements":["R12"],"description":"North; enclosed desktop fabrication unit on left, electronics tools on right, classroom-scale supervised use"},
+      {"id":"F3-S1","name":"Designated project storage","kind":"cabinet","bounds":[-74,-69,-44,-45],"height":32,"requirements":["R16"],"description":"SW; flush closed drawers keep tools and student projects off the route"},
+      {"id":"F3-S2","name":"Materials and safety storage","kind":"cabinet","bounds":[44,-69,74,-45],"height":32,"requirements":["R16"],"description":"SE; labeled materials drawers and safety equipment, clear non-slip circulation"}
+    ]}
+  ]
+}

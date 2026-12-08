@@ -1,0 +1,428 @@
+{
+  "units": "mm",
+  "assembly_bounds_mm": [
+    [
+      -84.0,
+      -160.0,
+      0.0
+    ],
+    [
+      84.0,
+      84.0,
+      393.0
+    ]
+  ],
+  "assembly_size_mm": [
+    168.0,
+    244.0,
+    393.0
+  ],
+  "floor_tops_mm": [
+    80.0,
+    184.0,
+    288.0
+  ],
+  "floor_scene_names": [
+    "02_floor_1",
+    "04_floor_2",
+    "06_floor_3"
+  ],
+  "floor_footprint_mm": 168,
+  "wall_inner_xy": [
+    -79,
+    79
+  ],
+  "wall_outer_xy": [
+    -82,
+    82
+  ],
+  "wall_height_mm": 99,
+  "wall_total_height_with_ridge_mm": 101,
+  "wall_ridge_height_mm": 2,
+  "receiving_groove_depth_mm": 2.25,
+  "receiving_groove_width_mm": 2.5,
+  "door": {
+    "wall": "south",
+    "center_x": 0,
+    "width": 50,
+    "jamb_height": 80,
+    "top_height": 88,
+    "top_chamfer": 8
+  },
+  "windows": {
+    "walls": [
+      "north",
+      "east",
+      "west"
+    ],
+    "centers": [
+      -40,
+      40
+    ],
+    "width": 38,
+    "sill": 27,
+    "top": 69,
+    "top_chamfer": 11
+  },
+  "roof_top_mm": 393,
+  "elevator_stops_deck_bottom_mm": [
+    0,
+    75,
+    179,
+    283
+  ],
+  "parts": [
+    {
+      "part": "01_hollow_bark_stump",
+      "dimensions_mm": [
+        161.70606994628906,
+        161.4144515991211,
+        80.0
+      ],
+      "stl_origin_in_design": [
+        -80.41813659667969,
+        -79.90376281738281,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print upright. Gradually tapered hollow interior; four integral 3.8 mm alignment pegs seat in the lower floor. No separate stump pins."
+    },
+    {
+      "part": "02_floor_1",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        7.0
+      ],
+      "stl_origin_in_design": [
+        -84.0,
+        -90.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        75.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print flat underside on bed. Integral threshold and upper registration lip; floors 2/3 have a shallow underside receiving groove, no downward collar. Two flush pins join tower arms. Remove wall to access pin heads. Furnished alternative replaces this floor."
+    },
+    {
+      "part": "03_wall_1",
+      "dimensions_mm": [
+        166.0,
+        166.0,
+        101.0
+      ],
+      "stl_origin_in_design": [
+        -83.0,
+        -83.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        80.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Identical 3 mm wall ring: 99 mm wall shoulder plus 2 mm integral top ridge into next floor/roof groove. Print upright; window bridges16 mm, doorway34 mm. Use localized lintel supports only if bridging is unreliable."
+    },
+    {
+      "part": "04_floor_2",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        7.0
+      ],
+      "stl_origin_in_design": [
+        -84.0,
+        -90.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        179.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print flat underside on bed. Integral threshold and upper registration lip; floors 2/3 have a shallow underside receiving groove, no downward collar. Two flush pins join tower arms. Remove wall to access pin heads. Furnished alternative replaces this floor."
+    },
+    {
+      "part": "05_wall_2",
+      "dimensions_mm": [
+        166.0,
+        166.0,
+        101.0
+      ],
+      "stl_origin_in_design": [
+        -83.0,
+        -83.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        184.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Identical 3 mm wall ring: 99 mm wall shoulder plus 2 mm integral top ridge into next floor/roof groove. Print upright; window bridges16 mm, doorway34 mm. Use localized lintel supports only if bridging is unreliable."
+    },
+    {
+      "part": "06_floor_3",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        7.0
+      ],
+      "stl_origin_in_design": [
+        -84.0,
+        -90.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        283.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print flat underside on bed. Integral threshold and upper registration lip; floors 2/3 have a shallow underside receiving groove, no downward collar. Two flush pins join tower arms. Remove wall to access pin heads. Furnished alternative replaces this floor."
+    },
+    {
+      "part": "07_wall_3",
+      "dimensions_mm": [
+        166.0,
+        166.0,
+        101.0
+      ],
+      "stl_origin_in_design": [
+        -83.0,
+        -83.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        288.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Identical 3 mm wall ring: 99 mm wall shoulder plus 2 mm integral top ridge into next floor/roof groove. Print upright; window bridges16 mm, doorway34 mm. Use localized lintel supports only if bridging is unreliable."
+    },
+    {
+      "part": "08_solar_roof",
+      "dimensions_mm": [
+        168.0,
+        168.0,
+        6.0
+      ],
+      "stl_origin_in_design": [
+        -84.0,
+        -84.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        387.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Separate lift-off roof. Print flat underside on bed. Shallow underside groove accepts wall ridge; no protruding bottom collar or broad supported ceiling. Thin top panel grooves are decorative."
+    },
+    {
+      "part": "09_elevator_tower_1",
+      "dimensions_mm": [
+        100.0,
+        86.0,
+        109.0
+      ],
+      "stl_origin_in_design": [
+        -50.0,
+        -174.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print upright. Two integral 4.8 mm pegs register each horizontal seam. 45-degree arms support floors with two pins per floor. Deburr rails. C guides pass fixed outward stems."
+    },
+    {
+      "part": "10_elevator_tower_2",
+      "dimensions_mm": [
+        100.0,
+        83.0,
+        109.0
+      ],
+      "stl_origin_in_design": [
+        -50.0,
+        -171.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        14.0,
+        104.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print upright. Two integral 4.8 mm pegs register each horizontal seam. 45-degree arms support floors with two pins per floor. Deburr rails. C guides pass fixed outward stems."
+    },
+    {
+      "part": "11_elevator_tower_3",
+      "dimensions_mm": [
+        100.0,
+        83.0,
+        109.0
+      ],
+      "stl_origin_in_design": [
+        -50.0,
+        -171.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        14.0,
+        208.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print upright. Two integral 4.8 mm pegs register each horizontal seam. 45-degree arms support floors with two pins per floor. Deburr rails. C guides pass fixed outward stems."
+    },
+    {
+      "part": "12_elevator_car",
+      "dimensions_mm": [
+        81.0,
+        61.0,
+        24.0
+      ],
+      "stl_origin_in_design": [
+        -40.5,
+        -165.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        14.0,
+        75.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Load onto tower from above before fitting top cap. C-shaped sleeves clear the outer rail stems; 0.5 mm running clearance per side. Manual lift only. North side opens onto each integral floor threshold."
+    },
+    {
+      "part": "13_elevator_top_cap",
+      "dimensions_mm": [
+        98.0,
+        41.0,
+        5.0
+      ],
+      "stl_origin_in_design": [
+        -49.0,
+        -171.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        14.0,
+        312.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Removable stop cap seats over two integral tower pegs. Remove cap to take out car."
+    },
+    {
+      "part": "19_flush_joint_pin_PRINT_6",
+      "dimensions_mm": [
+        6.0,
+        6.0,
+        5.0
+      ],
+      "stl_origin_in_design": [
+        -3.0,
+        -3.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quantity": 6,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Six 3.8 mm shaft / 6 mm head pins, 5 mm total length. Two per floor. Remove wall, then push pin upward from underside with a blunt tool."
+    },
+    {
+      "part": "20_elevator_stop_pin",
+      "dimensions_mm": [
+        104.0,
+        10.0,
+        5.200000047683716
+      ],
+      "stl_origin_in_design": [
+        -54.0,
+        -5.0,
+        -1.2000000476837158
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Print flat with D-shaped shaft flat on bed. Long horizontal pin supports cab at any of three floors. Grip permits removal while holding the cab."
+    },
+    {
+      "part": "21_fit_coupon",
+      "dimensions_mm": [
+        28.0,
+        18.0,
+        6.0
+      ],
+      "stl_origin_in_design": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assembly_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quantity": 1,
+      "watertight": true,
+      "connected_components": 1,
+      "notes": "Optional: verify both dowel diameters, recessed pin head and 7 mm guide clearance before full prints."
+    }
+  ]
+}

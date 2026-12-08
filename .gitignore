@@ -1,0 +1,9 @@
+*
+!.gitignore
+!README.md
+!aerie_v4/
+!aerie_v4/**
+aerie_v4/images/
+aerie_v4/process/
+**/__pycache__/
+**/*.pyc

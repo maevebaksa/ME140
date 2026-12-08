@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "All 16 STL designs reloaded: watertight, one connected solid, positive volume, all axes strictly below 175 mm",
+    "13 major assembled parts tested pairwise for volumetric interference",
+    "Elevator cab swept from ground to third floor at 1 mm increments, including both guide-rail seams",
+    "All six removable floor pins checked in their recessed bores and support-arm sockets",
+    "Horizontal stop pin checked at all three occupied floor elevations; car decks flush with thresholds"
+  ],
+  "failures": [],
+  "physical_print_tested": false,
+  "units": "mm",
+  "minimum_guide_clearance_per_side_mm": 0.5,
+  "pin_diametral_clearance_mm": 0.5,
+  "wall_registration_per_side_mm": 0.35,
+  "overall_size_mm": [
+    168.0,
+    244.0,
+    393.0
+  ],
+  "main_architectural_parts": 13,
+  "total_required_printed_pieces": 20,
+  "optional_fit_coupon": 1
+}

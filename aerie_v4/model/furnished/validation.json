@@ -1,0 +1,85 @@
+{
+  "layout_source": "interiors/layout.json",
+  "furnished_floors_replace_blank_floors": true,
+  "additional_assembly_parts": 0,
+  "floor_records": [
+    {
+      "floor": 1,
+      "stl": "F1_furnished_floor.stl",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        45.0
+      ],
+      "stl_origin_world_mm": [
+        -84.0,
+        -90.0,
+        75.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "structural_intersections": [],
+      "central_route_32x48mm_gauge": "clear of furniture, checked every2mm along y=-55 to15",
+      "furniture_ids": [
+        "F1-Q",
+        "F1-QD",
+        "F1-T",
+        "F1-H",
+        "F1-P",
+        "F1-W"
+      ]
+    },
+    {
+      "floor": 2,
+      "stl": "F2_furnished_floor.stl",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        37.0
+      ],
+      "stl_origin_world_mm": [
+        -84.0,
+        -90.0,
+        179.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "structural_intersections": [],
+      "central_route_32x48mm_gauge": "clear of furniture, checked every2mm along y=-55 to15",
+      "furniture_ids": [
+        "F2-I1",
+        "F2-I2",
+        "F2-C",
+        "F2-D",
+        "F2-E",
+        "F2-S"
+      ]
+    },
+    {
+      "floor": 3,
+      "stl": "F3_furnished_floor.stl",
+      "dimensions_mm": [
+        168.0,
+        174.0,
+        37.0
+      ],
+      "stl_origin_world_mm": [
+        -84.0,
+        -90.0,
+        283.0
+      ],
+      "watertight": true,
+      "connected_components": 1,
+      "structural_intersections": [],
+      "central_route_32x48mm_gauge": "clear of furniture, checked every2mm along y=-55 to15",
+      "furniture_ids": [
+        "F3-W",
+        "F3-R",
+        "F3-F",
+        "F3-S1",
+        "F3-S2"
+      ]
+    }
+  ],
+  "printing": "Small desks have a 4mm rear support and no front legs; larger benches use four 4mm legs with at least32mm clear width. All tops3mm. Localized removable supports under desktops may be needed; do not scale down. Blank floor alternatives avoid these furniture overhangs. No small wall decor or people printed."
+}

@@ -1,0 +1,1 @@
+Built-in image_gen targeted revision: correct all window openings in the makerspace overview to have the CAD's clipped upper corners. Preserve furniture, layout, materials, callouts, props, route markings and lighting. References: previous generated floor_3 overview and references/floor_3_cutaway_geometry.png.
