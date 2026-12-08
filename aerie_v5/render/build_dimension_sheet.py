@@ -40,9 +40,9 @@ deskheight = dim('Study worktop height',32)
 makerheight = dim('Maker worktop height',34)
 
 # All view geometry uses the same projection: 0.5 paper mm per miniature mm.
-# Therefore full-size / paper = 24 / 0.5 = 48 at the native 24 x 16 in SVG size.
-fig = plt.figure(figsize=(24,16),facecolor='#fcfcf9')
-ax = fig.add_axes([0,0,1,1]); ax.set_xlim(0,609.6); ax.set_ylim(0,406.4)
+# Therefore full-size / paper = 24 / 0.5 = 48 at the native 24 x 13.5 in SVG size.
+fig = plt.figure(figsize=(24,13.5),facecolor='#fcfcf9')
+ax = fig.add_axes([0,0,1,1]); ax.set_xlim(0,609.6); ax.set_ylim(65,407.9)
 ax.set_aspect('equal'); ax.axis('off')
 def text(x,y,s,size=11,color=INK,**kw):
     return ax.text(x,y,s,fontsize=size,color=color,fontfamily='DejaVu Sans',**kw)
@@ -58,12 +58,10 @@ def vd(y1,y2,x,label,ref):
     ax.annotate('',(x,y1),(x,y2),arrowprops=dict(arrowstyle='|-|',lw=.75,color=MUTED))
     text(x-3,(y1+y2)/2,label,10,rotation=90,ha='center',va='center',bbox=dict(facecolor='#fcfcf9',edgecolor='none',pad=1))
 
-text(20,384,'AERIE / 2075',29,weight='bold')
-text(20,371,'FULL-SIZE CONCEPT DIMENSIONS + PROPOSED MATERIALS',14)
-text(589,384,'01 / DIGITAL DESIGN MODEL',11,ha='right')
-text(589,373,'Whole feet + inches  |  Nominal scale 1:24',11,ha='right')
+text(20,388,'AERIE / 2075',27,weight='bold')
+text(589,389,'FULL-SIZE DIMENSIONS + PROPOSED MATERIALS',12,ha='right')
+text(20,371,f'{W} wide × {D} deep × {H} high',13,weight='bold')
 line([(20,363),(589,363)],lw=1)
-text(20,354,f'Overall envelope: {W} wide × {D} deep × {H} high',12,weight='bold')
 
 # Right-side orthographic elevation from the actual assembled CAD meshes.
 scene = trimesh.load(ROOT/'model/AERIE_V_assembled.glb')
@@ -85,8 +83,8 @@ ax.add_collection(PolyCollection(np.asarray(tris)[order],facecolors=np.asarray(c
 line([(20,130),(205,130)],lw=1)
 vd(130,130+manifest['assembly_size_mm'][2]*.5,14,H,25)
 hd(25,148.25,116,D,130)
-text(90,99,'SIDE ELEVATION',13,ha='center',weight='bold')
-text(90,91,'Elevator serves ground + all three floors',10,ha='center')
+
+
 for i,z in enumerate(manifest['floor_tops_mm']):
     yy=130+z*.5
     line([(148,yy),(177,yy)],lw=.7)
@@ -136,38 +134,24 @@ for floor,cx in zip(layout['floors'],[285,405,525]):
     text(cx,177,'Curved worktop depth: '+deskdepth,10,ha='center')
     text(cx,169,'Worktop: '+(makerheight if n==3 else deskheight)+( ' / '+makerheight if n==2 else ''),10,ha='center')
 
-text(247,151,'PLAN KEY',10,weight='bold')
-text(247,143,'North is up; lift / entry is south. Dashed yellow lines mark the central route.',10)
-text(247,135,'Requirement callouts R01–R18 remain on the companion photoreal floor views.',10)
-text(247,127,'Wall graphics and computer equipment remain presentation details.',10)
-line([(20,81),(589,81)],lw=1)
-text(20,71,'PROPOSED FULL-SIZE MATERIALS',13,weight='bold')
-text(20,59,'Roof + shell',11,weight='bold')
-text(20,51,'Triangular standing-seam aluminum panels; insulated shell.',10)
-text(20,44,'Pastel yellow roof; dusty-red / yellow / red floor bands.',10)
-text(20,33,'Structure + stump',11,weight='bold')
-text(20,25,'Engineered-timber frame around a central steel core;',10)
-text(20,18,'reclaimed-timber bark cladding on the stump enclosure.',10)
-text(221,59,'Interior + furniture',11,weight='bold')
-text(221,51,'Birch-veneered worktops on powder-coated steel frames;',10)
-text(221,44,'wood-look textured resilient flooring; recycled-PET felt.',10)
-text(221,33,'Elevator + glazing',11,weight='bold')
-text(221,25,'Gray coated-steel lift enclosure; laminated safety glazing.',10)
-text(221,18,'Full-size powered lift and adjustable desks are proposed.',10)
-text(428,59,'READING THIS SHEET',11,weight='bold')
-text(428,51,'Dimensions describe the proposed full-size design.',10)
-text(428,44,'Labels rounded to nearest whole inch; geometry unchanged.',10)
-text(428,37,'All views 1:48 at original 24 × 16 in sheet size.',10)
-text(428,30,'Use scale bar if resized. Materials are design proposals.',10)
-text(428,23,'Print joinery / thicknesses are display simplifications.',10)
-text(428,16,'Not a construction or accessibility certification drawing.',9)
+def bubble(x,y,label):
+    ax.text(x,y,label,
+                fontsize=12, color=INK, ha='center', va='center',
+                fontfamily='DejaVu Sans', linespacing=1.5,
+                bbox=dict(boxstyle='round,pad=0.7,rounding_size=0.6',
+                          facecolor='#f2f0e9',edgecolor='#aab3b3',lw=.8))
+
+bubble(78,86,'ROOF + SHELL\nTriangular aluminum panels\nInsulated shell')
+bubble(230,86,'STRUCTURE + STUMP\nEngineered timber + steel core\nReclaimed-timber cladding')
+bubble(386,86,'INTERIORS\nBirch tops + steel desk frames\nWood-look flooring + PET felt')
+bubble(535,86,'ELEVATOR + WINDOWS\nGray coated steel\nLaminated safety glazing')
 # Full-size 8 ft bar = 50.8 paper mm at 1:48.
 for i in range(4):ax.add_patch(Rectangle((26+i*12.7,78+265),12.7,2.2,facecolor=INK if i%2==0 else 'white',edgecolor=INK,lw=.6))
 for i in (0,2,4):text(26+i*12.7,338,str(i*2)+' ft',9,ha='center')
 text(91,343,'FULL-SIZE SCALE',9)
 
 OUT.mkdir(exist_ok=True)
-fig.savefig(OUT/'dimensioned_design.png',dpi=180,facecolor=fig.get_facecolor())
+fig.savefig(OUT/'dimensioned_design.png',dpi=160,facecolor=fig.get_facecolor())
 fig.savefig(OUT/'dimensioned_design.svg',facecolor=fig.get_facecolor())
 plt.close(fig)
 with (ROOT/'docs/full-size-dimensions.csv').open('w',newline='',encoding='utf-8') as f:

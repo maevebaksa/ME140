@@ -1,6 +1,6 @@
 # Full-size design dimensions and materials
 
-The dimensioned digital sheet supplements the four photoreal presentation views. It shows an orthographic elevation derived from the assembled CAD and three plans derived from the same wall and furniture geometry. It is not a hand sketch. The print package, furnished trays, fit tolerances and four existing photoreal images are unchanged.
+The dimensioned digital sheet supplements the four photoreal presentation views. The slide version removes the plan key and explanatory notes, and presents the proposed materials in four rounded callout bubbles. It shows an orthographic elevation derived from the assembled CAD and three plans derived from the same wall and furniture geometry. It is not a hand sketch. The print package, furnished trays, fit tolerances and four existing photoreal images are unchanged.
 
 ## Scale and rounding
 
@@ -23,7 +23,7 @@ The established physical model scale is **1:24**. Full-size dimensions are calcu
 | Study worktop height | 2 ft 6 in |
 | Maker and demonstration worktop height | 2 ft 8 in |
 
-The SVG has a native sheet size of **24 × 16 inches**. All drawing views are **1:48 at that sheet size**. This drawing scale is separate from the miniature's 1:24 scale. Use the full-size scale bar if inserting or resizing the image in a slide. The digital presentation PNG is 4320 × 2880 pixels. The [dimension audit](dimension-audit.json) and [conversion schedule](full-size-dimensions.csv) retain unrounded source values for traceability; presentation labels use only whole inches.
+The SVG has a native sheet size of **24 × 13.5 inches (16:9)**. All drawing views are **1:48 at that sheet size**. This drawing scale is separate from the miniature's 1:24 scale. Use the full-size scale bar if inserting or resizing the image in a slide. The digital presentation PNG is 3840 × 2160 pixels (4K widescreen). The [dimension audit](dimension-audit.json) and [conversion schedule](full-size-dimensions.csv) retain unrounded source values for traceability; presentation labels use only whole inches.
 
 ## Proposed full-size materials
 
